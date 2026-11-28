@@ -96,6 +96,78 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.href = hrefFor(id, link.hasAttribute('data-page-link'));
 });
 
+function actionIcon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(ns, 'svg');
+  const symbol = document.createElementNS(ns, 'use');
+  icon.classList.add('action-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  symbol.setAttribute('href', '#icon-' + name);
+  icon.append(symbol);
+  return icon;
+}
+
+// shortcut: the clinic supplies the approved files, previews and file sizes when available.
+for (const card of document.querySelectorAll('.document-card[data-pdf]')) {
+  const title = card.querySelector('.document-title').textContent;
+  const status = card.querySelector('.document-status');
+  const actions = document.createElement('div');
+  actions.className = 'actions document-actions';
+
+  function fileLink(name, url, options = {}) {
+    const link = document.createElement('a');
+    link.className = 'button ' + (options.download ? 'secondary' : 'primary');
+    link.href = url;
+    link.textContent = name;
+    link.setAttribute('aria-label', name + ' — ' + title);
+    if (options.download) {
+      link.download = '';
+      link.classList.add('action-link');
+      link.prepend(actionIcon('download'));
+    }
+    actions.append(link);
+  }
+
+  fileLink('Открыть PDF', card.dataset.pdf);
+  fileLink('Скачать PDF', card.dataset.pdf, {download: true});
+  const hasWord = card.hasAttribute('data-fillable') && card.dataset.docx;
+  if (hasWord) fileLink('Скачать DOCX', card.dataset.docx, {download: true});
+  const meta = card.querySelector('.document-meta');
+  meta.textContent = ['PDF', card.dataset.size, hasWord ? 'DOCX для заполнения' : ''].filter(Boolean).join(' · ');
+  if (card.dataset.preview) {
+    const image = new Image();
+    image.src = card.dataset.preview;
+    image.alt = '';
+    image.loading = 'lazy';
+    card.querySelector('.document-thumb').replaceChildren(image);
+  }
+  status.replaceWith(actions);
+}
+
+for (const link of document.querySelectorAll('a[href]')) {
+  if (link.protocol === 'tel:' || link.protocol === 'mailto:') {
+    if (link.querySelector('svg')) continue;
+    link.classList.add('action-link');
+    link.prepend(actionIcon(link.protocol === 'tel:' ? 'phone' : 'mail'));
+  } else if (['https:', 'http:'].includes(link.protocol) && link.origin !== location.origin) {
+    link.target = '_blank';
+    link.relList.add('noopener', 'noreferrer');
+    const label = link.getAttribute('aria-label');
+    if (label) {
+      link.setAttribute('aria-label', label + ' (новая вкладка)');
+    } else {
+      const note = document.createElement('span');
+      note.className = 'sr-only';
+      note.textContent = ' (новая вкладка)';
+      link.append(note);
+    }
+    const iconTarget = link.querySelector('.visit-map-open') || link;
+    iconTarget.classList.add('action-link');
+    iconTarget.append(actionIcon('external'));
+  }
+}
+
 if (openedPage && location.hash) {
   requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
