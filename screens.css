@@ -486,3 +486,26 @@ html:not([data-page]) [data-inner-only] { display: none; }
   .footer-inner { column-gap: 20px; }
   .footer-contacts { grid-column: 1/-1; }
 }
+
+.detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,1.4vw,24px); }
+.detail-panel,.detail-link { padding:clamp(20px,2.5vw,42px); border-radius:20px; background:var(--tint); }
+.detail-link { display:grid; gap:.65em; color:inherit; text-decoration:none; }
+.detail-link strong { font-size:clamp(1.3rem,1.8vw,2rem); font-weight:inherit; }
+.detail-link:hover,.detail-link:focus-visible { color:var(--milk); background:var(--graphite); }
+.detail-screen p { max-width:64ch; }
+.detail-screen .actions { margin-block:1.2em; }
+.detail-intro { font-size:clamp(1.15rem,1.6vw,1.7rem); margin-bottom:1.6em; }
+.profile-layout { display:grid; grid-template-columns:minmax(160px,.55fr) minmax(0,1fr); align-items:start; gap:clamp(24px,5vw,90px); }
+.profile-portrait { width:100%; max-width:430px; aspect-ratio:1; object-fit:cover; object-position:center top; border-radius:50%; background:var(--tint); }
+.price-tools { display:flex; flex-wrap:wrap; gap:16px; padding-block:24px; }
+.price-tools label { display:grid; gap:8px; flex:1 1 240px; min-width:0; }
+.price-tools input,.price-tools select { width:100%; min-width:0; border:1px solid currentColor; border-radius:14px; background:var(--milk); color:inherit; padding:.65em .9em; font:inherit; }
+#prices td { white-space:normal; }
+#prices th a { text-decoration:none; color:inherit; }
+#prices th a::after { content:' ↗'; }
+#license img { display:block; margin:16px 0; }
+[data-vision] .detail-link,[data-vision] .detail-panel { border:1px solid currentColor; }
+@media (max-width:700px) { .detail-grid,.profile-layout { grid-template-columns:minmax(0,1fr); } .profile-portrait { max-width:210px; } }
+.service-name,.price-phone { color:inherit; text-decoration:none; }
+.service-name:hover,.price-phone:hover { text-decoration:none; opacity:.85; }
+.contact-route { margin-top:var(--section-space); }

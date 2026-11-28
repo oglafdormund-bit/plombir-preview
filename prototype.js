@@ -7,18 +7,20 @@ const searchStatus = document.querySelector('#search-status');
 
 const sections = [...document.querySelectorAll('main > section[id]')];
 const route = new URLSearchParams(location.search);
-const openedPage = sections.find(section => section.id === route.get('page'));
+const openedPage = sections.find(section => section.id === (route.get('page') || document.documentElement.dataset.screen));
 
 function hrefFor(id, separatePage = false) {
   const target = document.getElementById(id);
   const section = sections.find(item => item.contains(target));
   const home = 'index.html';
+  const clean = document.documentElement.hasAttribute('data-published');
 
   if (id === 'home') return home;
-  if (!section) return '#' + id;
-  if (section === openedPage && !separatePage) return '#' + id;
+  if (!section) return location.pathname + location.search + '#' + id;
+  if (section === openedPage && !separatePage) return location.pathname + location.search + '#' + id;
   if (separatePage || openedPage || section.hasAttribute('data-page-only') || target.closest('[data-inner-only]')) {
-    return home + '?page=' + section.id + (section === target ? '' : '#' + id);
+    const path = clean && section.dataset.route ? section.dataset.route : home + '?page=' + section.id;
+    return path + (section === target ? '' : '#' + id);
   }
   return '#' + id;
 }
@@ -38,6 +40,10 @@ if (openedPage) {
   const breadcrumb = document.querySelector('.breadcrumb');
   breadcrumb.hidden = false;
   breadcrumb.querySelector('[aria-current]').textContent = heading.textContent;
+}
+
+if (openedPage?.id === 'contacts') {
+  document.querySelector('#contact-route').append(document.querySelector('.visit-map-stage'));
 }
 
 const sampleCount = Number(route.get('sample'));
@@ -70,7 +76,36 @@ if (openedPage && location.hash) {
   requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
 
-if (!openedPage || openedPage.id === 'visit') {
+const priceQuery = document.querySelector('#price-query');
+const priceGroup = document.querySelector('#price-group');
+function filterPrices() {
+  const words = normalize(priceQuery.value).split(' ').filter(Boolean);
+  let visible = 0;
+  for (const row of document.querySelectorAll('#prices tbody tr')) {
+    const text = normalize(row.textContent);
+    row.hidden = (priceGroup.value && row.dataset.direction !== priceGroup.value) ||
+      !words.every(word => text.includes(word));
+    if (!row.hidden) visible++;
+  }
+  document.querySelector('#price-empty').hidden = visible !== 0;
+}
+priceQuery.addEventListener('input', filterPrices);
+priceGroup.addEventListener('change', filterPrices);
+
+const mapChoice = document.querySelector('#enable-map');
+try {
+  mapChoice.checked = localStorage.getItem('plombir-yandex-map') === 'on';
+} catch { /* The local map also works with browser storage disabled. */ }
+mapChoice.addEventListener('change', () => {
+  try {
+    if (mapChoice.checked) localStorage.setItem('plombir-yandex-map', 'on');
+    else localStorage.removeItem('plombir-yandex-map');
+  } catch {
+    mapChoice.checked = false;
+  }
+});
+
+if (mapChoice.checked && (!openedPage || ['visit', 'contacts'].includes(openedPage.id))) {
   const mapFrame = document.querySelector('.visit-map-frame');
   const mapTiles = mapFrame.querySelector('.visit-map-tiles');
   let requestedWidth;
