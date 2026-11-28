@@ -17,6 +17,10 @@ function hrefFor(id, separatePage = false) {
   const clean = document.documentElement.hasAttribute('data-published');
 
   if (id === 'home') return home;
+  if (id === 'booking' && (separatePage || openedPage) &&
+      !['contacts', 'visit'].includes(openedPage?.id)) {
+    return (clean ? 'kontakty/' : home + '?page=contacts') + '#booking';
+  }
   if (!section) return location.pathname + location.search + '#' + id;
   if (section === openedPage && !separatePage) return location.pathname + location.search + '#' + id;
   if (separatePage || openedPage || section.hasAttribute('data-page-only') || target.closest('[data-inner-only]')) {
@@ -43,6 +47,11 @@ if (openedPage) {
   breadcrumb.querySelector('[aria-current]').textContent = heading.textContent;
 }
 
+if (openedPage?.id === 'contacts') {
+  document.querySelector('#contact-route').append(document.querySelector('.visit-map-frame'));
+  openedPage.append(document.querySelector('#booking'));
+}
+
 // Old shared links can still identify content that moved to another page.
 if (requestedPage && !openedPage) {
   const legacyTarget = document.getElementById(requestedPage);
@@ -58,11 +67,6 @@ if (location.hash) {
       (openedPage || destination.hasAttribute('data-page-only')) || oldId === 'appointment')) {
     location.replace(hrefFor(target.id));
   }
-}
-
-if (openedPage?.id === 'contacts') {
-  document.querySelector('#contact-route').append(document.querySelector('.visit-map-frame'));
-  openedPage.append(document.querySelector('#booking'));
 }
 
 const sampleCount = Number(route.get('sample'));
