@@ -110,6 +110,51 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.href = hrefFor(id, link.hasAttribute('data-page-link'));
 });
 
+function withSelection(href, {service, doctor} = {}) {
+  const url = new URL(href, document.baseURI);
+  if (service) url.searchParams.set('service', service);
+  if (doctor) url.searchParams.set('doctor', doctor);
+  return url.href;
+}
+
+const serviceId = route.get('service');
+const doctorId = route.get('doctor');
+const serviceFromUrl = serviceId && document.getElementById(serviceId);
+const doctorFromUrl = doctorId && document.getElementById(doctorId);
+const selectedService = serviceFromUrl?.matches?.('.service, .service-detail') ? serviceFromUrl : null;
+const selectedDoctor = doctorFromUrl?.matches?.('.team-profile') ? doctorFromUrl : null;
+const selection = document.querySelector('.booking-selection');
+
+for (const link of document.querySelectorAll('main a[href$="#booking"]')) {
+  const service = link.closest('.service, .service-detail');
+  const doctor = link.closest('.team-profile, .doctor-card');
+  const profile = doctor?.querySelector('a[href*="#profile-"]')?.hash.slice(1) || doctor?.id;
+  if (service || profile) {
+    link.href = withSelection(hrefFor('booking', true), {
+      service: service?.id || selectedService?.id,
+      doctor: profile,
+    });
+  }
+}
+
+for (const link of document.querySelectorAll('.service-detail a[href*="#profile-"]')) {
+  link.href = withSelection(link.href, {service: link.closest('.service-detail').id});
+}
+
+if (selectedService || selectedDoctor) {
+  const name = selectedService?.querySelector('.service-name, h1, h2')?.textContent.trim();
+  const doctor = selectedDoctor?.querySelector('h3').textContent.trim();
+  for (const [label, value] of [['Услуга', name], ['Врач', doctor]]) {
+    if (!value) continue;
+    const line = document.createElement('p');
+    const field = document.createElement('strong');
+    field.textContent = label;
+    line.append(field, ' ', value);
+    selection.append(line);
+  }
+  selection.hidden = false;
+}
+
 function actionIcon(name) {
   const ns = 'http://www.w3.org/2000/svg';
   const icon = document.createElementNS(ns, 'svg');
@@ -187,11 +232,22 @@ if (openedPage && location.hash) {
 
 const priceQuery = document.querySelector('#price-query');
 const priceGroup = document.querySelector('#price-group');
+const priceReset = document.querySelector('#price-reset');
+const priceBook = document.querySelector('#price-book');
+const priceDoctor = document.querySelector('#price-doctor');
+const commonSearchTerms = [
+  ['корон'], ['пломб'], ['чист', 'гигиен'], ['сним', 'рентген'],
+  ['удал', 'вырв'], ['леч', 'терап'], ['имплант'],
+];
+const doctorsByDirection = {
+  diagnostika: 'profile-nassonova', terapiya: 'profile-nassonova', gigiena: 'profile-nassonova',
+  ortopediya: 'profile-svishchev', implantaciya: 'profile-svishchev',
+};
 for (const summary of document.querySelectorAll('[data-price-for], [data-prices-from]')) {
   const source = document.getElementById(summary.dataset.priceFor || summary.dataset.pricesFrom);
   const rows = source.querySelectorAll('[data-price-row]');
   if (summary.dataset.priceFor) {
-    summary.textContent = rows[0].cells[2].textContent + ' ₽';
+    summary.textContent = rows[Number(summary.dataset.priceIndex || 0)].cells[2].textContent + ' ₽';
     continue;
   }
   for (const [index, item] of Array.from(summary.children).entries()) {
@@ -201,25 +257,58 @@ for (const summary of document.querySelectorAll('[data-price-for], [data-prices-
   }
 }
 function filterPrices() {
-  const words = normalize(priceQuery.value).split(' ').filter(Boolean);
+  const words = searchTerms(priceQuery.value);
   let visible = 0;
+  const matchingDirections = [];
   for (const group of document.querySelectorAll('#prices tbody[data-direction]')) {
     const directionMatches = !priceGroup.value || priceGroup.value === group.dataset.direction;
     let groupMatches = false;
     for (const row of group.querySelectorAll('[data-price-row]')) {
-      const text = normalize(row.textContent);
-      row.hidden = !directionMatches || !words.every(word => text.includes(word));
+      const searchable = Array.from(row.cells, cell => cell.textContent).join(' ');
+      row.hidden = !directionMatches || !matchesWords(searchable, words);
       if (!row.hidden) {
         groupMatches = true;
         visible++;
       }
     }
     group.hidden = !groupMatches;
+    if (groupMatches) matchingDirections.push(group.dataset.direction);
   }
   document.querySelector('#price-empty').hidden = visible !== 0;
+  document.querySelector('#prices .price-table').hidden = visible === 0;
+  priceReset.hidden = !priceQuery.value && !priceGroup.value;
+  const direction = priceGroup.value || (matchingDirections.length === 1 ? matchingDirections[0] : '');
+  const service = direction ? 'service-' + direction : '';
+  priceBook.href = withSelection(hrefFor('booking', true), {service});
+  if (direction === 'hirurgiya') {
+    priceDoctor.href = document.querySelector('.call-button').href;
+    priceDoctor.classList.add('action-link');
+    priceDoctor.replaceChildren(actionIcon('phone'), 'Уточнить, кто принимает');
+  } else {
+    const doctor = doctorsByDirection[direction] || 'doctors';
+    priceDoctor.href = withSelection(hrefFor(doctor, true), {service});
+    priceDoctor.classList.remove('action-link');
+    priceDoctor.textContent = direction === 'implantaciya' ? 'Ортопед по имплантации' : 'Выбрать врача';
+  }
+}
+function priceFromAnchor() {
+  const direction = document.getElementById(location.hash.slice(1))?.dataset.direction;
+  if (direction) priceGroup.value = direction;
+  filterPrices();
 }
 priceQuery.addEventListener('input', filterPrices);
 priceGroup.addEventListener('change', filterPrices);
+priceReset.addEventListener('click', () => {
+  priceQuery.value = '';
+  priceGroup.value = '';
+  if (location.hash.startsWith('#price-')) history.replaceState(null, '', location.pathname + location.search);
+  filterPrices();
+  priceQuery.focus();
+});
+if (openedPage?.id === 'prices') {
+  priceFromAnchor();
+  window.addEventListener('hashchange', priceFromAnchor);
+}
 
 const mapChoice = document.querySelector('#enable-map');
 try {
@@ -351,12 +440,26 @@ function normalize(value) {
   return value.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/\s+/g, ' ').trim();
 }
 
+function searchTerms(value) {
+  return normalize(value).match(/[а-яa-z0-9]+/g) || [];
+}
+
+// shortcut: keep common local search terms here until the catalog needs a full index.
+function matchesWords(text, words) {
+  const terms = searchTerms(text);
+  return words.every(word => {
+    const variants = commonSearchTerms.find(group => group.some(prefix => word.startsWith(prefix))) || [word];
+    return terms.some(term => variants.some(prefix => term.startsWith(prefix)));
+  });
+}
+
 const pages = Array.from(document.querySelectorAll('[data-search]'), section => {
   const headingSelector = 'h1, h2, h3, h4, summary';
   const title = (section.matches(headingSelector) ? section : section.querySelector(headingSelector)).textContent;
   const ownContent = section.cloneNode(true);
-  ownContent.querySelectorAll('[data-search]').forEach(child => child.remove());
-  return { id: section.id, title, text: normalize(ownContent.textContent) };
+  ownContent.querySelectorAll('[data-search], .catalog-card').forEach(child => child.remove());
+  const snippets = Array.from(ownContent.querySelectorAll('p'), paragraph => paragraph.textContent.trim()).filter(Boolean);
+  return {id: section.id, title, snippets, text: [title, ownContent.textContent, section.dataset.keywords].join(' ')};
 });
 
 query.addEventListener('input', () => {
@@ -368,8 +471,9 @@ query.addEventListener('input', () => {
     return;
   }
 
-  const words = term.split(' ');
-  const matches = pages.filter(page => words.every(word => page.text.includes(word)));
+  const words = searchTerms(term);
+  const matches = words.length ? pages.filter(page => matchesWords(page.text, words)) : [];
+  matches.sort((a, b) => Number(matchesWords(b.title, words)) - Number(matchesWords(a.title, words)));
   searchStatus.textContent = matches.length ? `Найдено разделов: ${matches.length}` : 'По этому запросу ничего не найдено.';
 
   for (const match of matches) {
@@ -377,6 +481,13 @@ query.addEventListener('input', () => {
     const link = document.createElement('a');
     link.href = hrefFor(match.id, true);
     link.textContent = match.title;
+    const excerpt = match.snippets.find(snippet => matchesWords(snippet, words)) || match.snippets[0];
+    if (excerpt) {
+      const description = document.createElement('span');
+      description.className = 'search-excerpt';
+      description.textContent = excerpt;
+      link.append(description);
+    }
     item.append(link);
     results.append(item);
   }
@@ -395,6 +506,23 @@ results.addEventListener('click', event => {
   if (link) search.close();
 });
 
+const entryPhoto = document.querySelector('#entry-photo');
+document.querySelector('#show-entry-photo').addEventListener('click', () => entryPhoto.showModal());
+
+const formDocument = document.querySelector('#form-document');
+for (const link of document.querySelectorAll('[data-form-document]')) {
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const source = document.getElementById(link.dataset.formDocument);
+    const title = source.querySelector('.section-head :is(h1,h2)');
+    formDocument.querySelector('#form-document-title').textContent = title.textContent;
+    formDocument.querySelector('#form-document-content').replaceChildren(source.querySelector('.document-cards').cloneNode(true));
+    formDocument.showModal();
+  });
+}
+
 // shortcut: анкета проверяет интерфейс локально, при запуске нужен согласованный канал приёма ответов.
 document.querySelector('.survey').addEventListener('submit', event => {
   event.preventDefault();
@@ -409,11 +537,12 @@ callbackPhone.addEventListener('input', () => callbackPhone.setCustomValidity(''
 callbackForm.addEventListener('submit', event => {
   event.preventDefault();
   const digits = callbackPhone.value.replace(/\D/g, '');
-  if (digits.length < 10 || digits.length > 15 || /[^\d+()\s.-]/.test(callbackPhone.value)) {
-    callbackPhone.setCustomValidity('Введите телефон с кодом города или оператора.');
+  const nationalNumber = digits.length === 11 && /^[78]/.test(digits) ? digits.slice(1) : digits;
+  if (!/^[1-9]\d{9}$/.test(nationalNumber) || /^(\d)\1{9}$/.test(nationalNumber) ||
+      !/^\+?[\d()\s.-]+$/.test(callbackPhone.value.trim()) || (callbackPhone.value.trim().startsWith('+') && !/^7\d{10}$/.test(digits))) {
+    callbackPhone.setCustomValidity('Укажите российский номер телефона, например +7 (900) 123-45-67.');
     callbackPhone.reportValidity();
     return;
   }
-  callbackForm.reset();
   callbackForm.querySelector('#callback-note').textContent = 'Заявка не отправлена. Для записи позвоните в мастерскую.';
 });
