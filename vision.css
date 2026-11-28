@@ -64,10 +64,6 @@
   --ui-border: var(--graphite);
 }
 [data-vision] .button.primary { --ui-label: var(--milk); }
-[data-vision] .appointment-band { background: var(--milk); color: var(--graphite); border-top: 1px solid currentColor; }
-[data-vision] .appointment-band .button { --ui-ink: var(--graphite); --ui-paper: var(--milk); --ui-accent: var(--graphite); --ui-accent-text: var(--milk); }
-html[data-vision-size="large"][data-page="patients"] .patient-content,
-[data-vision-size="large"] .appointment-inner { grid-template-columns: minmax(0, 1fr); }
 [data-vision="light"] [data-logo="reverse"], [data-vision="blue"] [data-logo="reverse"],
 :root:not([data-vision="dark"]) [data-logo="dark-mode"],
 :root:not([data-vision]) [data-logo="contrast-light"], [data-vision="dark"] [data-logo="contrast-light"] { display: none; }

@@ -43,7 +43,8 @@ if (openedPage) {
 }
 
 if (openedPage?.id === 'contacts') {
-  document.querySelector('#contact-route').append(document.querySelector('.visit-map-stage'));
+  document.querySelector('#contact-route').append(document.querySelector('.visit-map-frame'));
+  openedPage.append(document.querySelector('#booking'));
 }
 
 const sampleCount = Number(route.get('sample'));
