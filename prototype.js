@@ -7,7 +7,8 @@ const searchStatus = document.querySelector('#search-status');
 
 const sections = [...document.querySelectorAll('main > section[id]')];
 const route = new URLSearchParams(location.search);
-const openedPage = sections.find(section => section.id === (route.get('page') || document.documentElement.dataset.screen));
+const requestedPage = route.get('page') || document.documentElement.dataset.screen;
+const openedPage = sections.find(section => section.id === requestedPage);
 
 function hrefFor(id, separatePage = false) {
   const target = document.getElementById(id);
@@ -42,6 +43,23 @@ if (openedPage) {
   breadcrumb.querySelector('[aria-current]').textContent = heading.textContent;
 }
 
+// Old shared links can still identify content that moved to another page.
+if (requestedPage && !openedPage) {
+  const legacyTarget = document.getElementById(requestedPage);
+  if (legacyTarget && sections.some(section => section.contains(legacyTarget))) {
+    location.replace(hrefFor(legacyTarget.id, true));
+  }
+}
+if (location.hash) {
+  const oldId = location.hash.slice(1);
+  const target = document.getElementById(oldId === 'appointment' ? 'first-visit' : oldId);
+  const destination = sections.find(section => section.contains(target));
+  if (destination && (openedPage !== destination &&
+      (openedPage || destination.hasAttribute('data-page-only')) || oldId === 'appointment')) {
+    location.replace(hrefFor(target.id));
+  }
+}
+
 if (openedPage?.id === 'contacts') {
   document.querySelector('#contact-route').append(document.querySelector('.visit-map-frame'));
   openedPage.append(document.querySelector('#booking'));
@@ -49,6 +67,7 @@ if (openedPage?.id === 'contacts') {
 
 const sampleCount = Number(route.get('sample'));
 if (openedPage?.id === 'doctors' && [2, 5, 7].includes(sampleCount)) {
+  openedPage.dataset.teamSample = '';
   const sampleNav = document.querySelector('.team-sample');
   const grid = openedPage.querySelector('.doctor-grid');
   const template = document.querySelector('#doctor-sample');
@@ -164,11 +183,40 @@ menuToggle.addEventListener('click', () => {
 });
 
 mainNav.addEventListener('click', event => {
-  if (event.target.closest('a')) menuToggle.setAttribute('aria-expanded', 'false');
+  if (event.target.closest('a')) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    closeNavGroups();
+  }
+});
+
+const groupButtons = [...mainNav.querySelectorAll('.nav-disclosure')];
+function closeNavGroups() {
+  for (const button of groupButtons) {
+    button.setAttribute('aria-expanded', 'false');
+    document.getElementById(button.getAttribute('aria-controls')).hidden = true;
+  }
+}
+for (const button of groupButtons) {
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'false';
+    closeNavGroups();
+    if (open) {
+      button.setAttribute('aria-expanded', 'true');
+      document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+    }
+  });
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('.nav-group')) closeNavGroups();
 });
 
 document.querySelector('.site-header').addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+  if (event.key !== 'Escape') return;
+  const openGroup = groupButtons.find(button => button.getAttribute('aria-expanded') === 'true');
+  if (openGroup) {
+    closeNavGroups();
+    openGroup.focus();
+  } else if (menuToggle.getAttribute('aria-expanded') === 'true') {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.focus();
   }
@@ -179,7 +227,8 @@ function normalize(value) {
 }
 
 const pages = Array.from(document.querySelectorAll('[data-search]'), section => {
-  const title = section.querySelector('h1, h2, h3, summary').textContent;
+  const headingSelector = 'h1, h2, h3, h4, summary';
+  const title = (section.matches(headingSelector) ? section : section.querySelector(headingSelector)).textContent;
   const ownContent = section.cloneNode(true);
   ownContent.querySelectorAll('[data-search]').forEach(child => child.remove());
   return { id: section.id, title, text: normalize(ownContent.textContent) };
