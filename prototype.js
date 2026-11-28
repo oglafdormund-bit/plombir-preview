@@ -45,6 +45,12 @@ if (openedPage) {
   const breadcrumb = document.querySelector('.breadcrumb');
   breadcrumb.hidden = false;
   breadcrumb.querySelector('[aria-current]').textContent = heading.textContent;
+  if (openedPage.classList.contains('service-detail')) {
+    const catalog = document.createElement('a');
+    catalog.href = hrefFor('service-catalog', true);
+    catalog.textContent = 'Услуги';
+    breadcrumb.querySelector('[aria-current]').before(catalog);
+  }
 }
 
 if (openedPage?.id === 'contacts') {
@@ -174,14 +180,34 @@ if (openedPage && location.hash) {
 
 const priceQuery = document.querySelector('#price-query');
 const priceGroup = document.querySelector('#price-group');
+for (const summary of document.querySelectorAll('[data-price-for], [data-prices-from]')) {
+  const source = document.getElementById(summary.dataset.priceFor || summary.dataset.pricesFrom);
+  const rows = source.querySelectorAll('[data-price-row]');
+  if (summary.dataset.priceFor) {
+    summary.textContent = rows[0].cells[2].textContent + ' ₽';
+    continue;
+  }
+  for (const [index, item] of Array.from(summary.children).entries()) {
+    const [name, unit, amount] = rows[index].cells;
+    item.querySelector('span').textContent = name.textContent;
+    item.querySelector('strong').textContent = amount.textContent + ' ₽ / ' + unit.textContent.replace(/^\*\s*/, '');
+  }
+}
 function filterPrices() {
   const words = normalize(priceQuery.value).split(' ').filter(Boolean);
   let visible = 0;
-  for (const row of document.querySelectorAll('#prices tbody tr')) {
-    const text = normalize(row.textContent);
-    row.hidden = (priceGroup.value && row.dataset.direction !== priceGroup.value) ||
-      !words.every(word => text.includes(word));
-    if (!row.hidden) visible++;
+  for (const group of document.querySelectorAll('#prices tbody[data-direction]')) {
+    const directionMatches = !priceGroup.value || priceGroup.value === group.dataset.direction;
+    let groupMatches = false;
+    for (const row of group.querySelectorAll('[data-price-row]')) {
+      const text = normalize(row.textContent);
+      row.hidden = !directionMatches || !words.every(word => text.includes(word));
+      if (!row.hidden) {
+        groupMatches = true;
+        visible++;
+      }
+    }
+    group.hidden = !groupMatches;
   }
   document.querySelector('#price-empty').hidden = visible !== 0;
 }
