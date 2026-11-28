@@ -509,11 +509,12 @@ html:not([data-page]) [data-inner-only] { display: none; }
 [data-vision-images="hide"] :is(.contact-hero,.contact-details,.profile-layout) { grid-template-columns:minmax(0,1fr); }
 
 /* Shared navigation groups */
-.nav-group { position:relative; display:grid; grid-template-columns:auto auto; align-items:center; }
+.nav-group { position:relative; align-self:stretch; }
 .main-nav { align-items:center; }
 .nav-disclosure {
-  display:grid; place-items:center; width:36px; height:44px; padding:0;
+  display:flex; align-items:center; gap:10px; min-height:44px; height:100%; padding:7px 9px;
   border:0; border-radius:8px; background:transparent; color:inherit; cursor:pointer;
+  font:inherit; font-size:clamp(.95rem,.92vw,1.2rem); text-align:start; white-space:nowrap;
 }
 .nav-disclosure:hover,.nav-disclosure[aria-expanded="true"] { background:var(--surface); color:var(--graphite); }
 .nav-disclosure span { width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
@@ -528,11 +529,12 @@ html:not([data-page]) [data-inner-only] { display: none; }
 :root:not([data-page],[data-vision]) .main-nav .nav-panel a:is(:hover,:focus-visible) { background:var(--tint); }
 @media (max-width:1120px) {
   .main-nav { flex-direction:column; align-items:stretch; gap:2px; padding-bottom:12px; }
-  .main-nav > a,.nav-group > a { display:flex; align-items:center; min-height:44px; }
-  .nav-disclosure { width:44px; }
-  .nav-panel { position:static; grid-column:1/-1; width:100%; max-width:none; box-shadow:none; }
+  .main-nav > a { display:flex; align-items:center; min-height:44px; }
+  .nav-disclosure { width:100%; height:auto; justify-content:space-between; }
+  .nav-panel { position:static; width:100%; max-width:none; box-shadow:none; }
 }
-[data-vision-size="large"] .nav-panel { position:static; grid-column:1/-1; width:auto; }
+[data-vision-size="large"] .nav-disclosure { height:auto; white-space:normal; font-size:1rem; }
+[data-vision-size="large"] .nav-panel { position:static; width:auto; }
 
 html[data-page] #doctors:not([data-team-sample]) [data-home-only],
 html[data-page] #doctors[data-team-sample] .team-profiles { display:none; }

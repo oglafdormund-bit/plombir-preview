@@ -184,6 +184,7 @@ if (mapChoice.checked && (!openedPage || ['visit', 'contacts'].includes(openedPa
 menuToggle.addEventListener('click', () => {
   const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
   menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  if (isOpen) closeNavGroups();
 });
 
 mainNav.addEventListener('click', event => {
@@ -194,20 +195,35 @@ mainNav.addEventListener('click', event => {
 });
 
 const groupButtons = [...mainNav.querySelectorAll('.nav-disclosure')];
+const hoverNavigation = matchMedia('(min-width: 1121px) and (any-hover: hover)');
+function setNavGroup(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+}
 function closeNavGroups() {
-  for (const button of groupButtons) {
-    button.setAttribute('aria-expanded', 'false');
-    document.getElementById(button.getAttribute('aria-controls')).hidden = true;
-  }
+  for (const button of groupButtons) setNavGroup(button, false);
+}
+function openNavGroup(button) {
+  for (const item of groupButtons) setNavGroup(item, item === button);
 }
 for (const button of groupButtons) {
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'false';
-    closeNavGroups();
-    if (open) {
-      button.setAttribute('aria-expanded', 'true');
-      document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+  const group = button.closest('.nav-group');
+  group.addEventListener('pointerenter', event => {
+    if (hoverNavigation.matches && event.pointerType === 'mouse') openNavGroup(button);
+  });
+  group.addEventListener('pointerleave', event => {
+    if (hoverNavigation.matches && event.pointerType === 'mouse' &&
+        !group.querySelector('.nav-panel').contains(document.activeElement)) setNavGroup(button, false);
+  });
+  group.addEventListener('focusout', event => {
+    if (!group.contains(event.relatedTarget) && !(hoverNavigation.matches && group.matches(':hover'))) {
+      setNavGroup(button, false);
     }
+  });
+  button.addEventListener('click', event => {
+    const mouseHover = hoverNavigation.matches && event.pointerType === 'mouse';
+    if (mouseHover || button.getAttribute('aria-expanded') === 'false') openNavGroup(button);
+    else setNavGroup(button, false);
   });
 }
 document.addEventListener('click', event => {
