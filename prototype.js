@@ -1,0 +1,209 @@
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNav = document.querySelector('#main-nav');
+const search = document.querySelector('#site-search');
+const query = document.querySelector('#search-query');
+const results = document.querySelector('#search-results');
+const searchStatus = document.querySelector('#search-status');
+
+const sections = [...document.querySelectorAll('main > section[id]')];
+const route = new URLSearchParams(location.search);
+const openedPage = sections.find(section => section.id === route.get('page'));
+
+function hrefFor(id, separatePage = false) {
+  const target = document.getElementById(id);
+  const section = sections.find(item => item.contains(target));
+  const home = 'index.html';
+
+  if (id === 'home') return home;
+  if (!section) return '#' + id;
+  if (section === openedPage && !separatePage) return '#' + id;
+  if (separatePage || openedPage || section.hasAttribute('data-page-only') || target.closest('[data-inner-only]')) {
+    return home + '?page=' + section.id + (section === target ? '' : '#' + id);
+  }
+  return '#' + id;
+}
+
+if (openedPage) {
+  document.documentElement.dataset.page = openedPage.id;
+  document.querySelectorAll('main > section').forEach(section => {
+    section.hidden = section !== openedPage;
+  });
+  const sectionHeading = document.getElementById(openedPage.getAttribute('aria-labelledby'));
+  const heading = document.createElement('h1');
+  heading.id = sectionHeading.id;
+  heading.className = 'page-title';
+  heading.append(...sectionHeading.childNodes);
+  sectionHeading.replaceWith(heading);
+  document.title = heading.textContent + ' — Пломбир';
+  const breadcrumb = document.querySelector('.breadcrumb');
+  breadcrumb.hidden = false;
+  breadcrumb.querySelector('[aria-current]').textContent = heading.textContent;
+}
+
+const sampleCount = Number(route.get('sample'));
+if (openedPage?.id === 'doctors' && [2, 5, 7].includes(sampleCount)) {
+  const sampleNav = document.querySelector('.team-sample');
+  const grid = openedPage.querySelector('.doctor-grid');
+  const template = document.querySelector('#doctor-sample');
+  sampleNav.hidden = false;
+  sampleNav.querySelector('[href$="sample=' + sampleCount + '"]').setAttribute('aria-current', 'page');
+  for (let position = grid.children.length + 1; position <= sampleCount; position++) {
+    const card = template.content.cloneNode(true);
+    card.querySelector('h3').textContent = 'Врач ' + position;
+    grid.append(card);
+  }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  const id = link.hash.slice(1);
+  if (link.hasAttribute('data-page-link') && openedPage?.id === id) {
+    if (!link.closest('.main-nav, .site-footer')) {
+      link.hidden = true;
+      return;
+    }
+    link.setAttribute('aria-current', 'page');
+  }
+  link.href = hrefFor(id, link.hasAttribute('data-page-link'));
+});
+
+if (openedPage && location.hash) {
+  requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+}
+
+if (!openedPage || openedPage.id === 'visit') {
+  const mapFrame = document.querySelector('.visit-map-frame');
+  const mapTiles = mapFrame.querySelector('.visit-map-tiles');
+  let requestedWidth;
+
+  async function loadMap() {
+    const compact = matchMedia('(max-width: 680px)').matches;
+    const desktop = matchMedia('(min-width: 1100px)').matches;
+    // На десктопе 450 пикселей исходника дают около 590 пикселей высоты без изменения пропорций.
+    const width = desktop
+      ? Math.round(mapFrame.clientWidth / 1.32 / 64) * 64
+      : Math.ceil(mapFrame.clientWidth / 64) * 64;
+    const request = `${width}:${compact}`;
+    if (!width || request === requestedWidth) return;
+    requestedWidth = request;
+
+    const columns = compact ? 1 : Math.ceil(width / 650);
+    const tileWidth = Math.min(650, Math.ceil(width / columns));
+    const height = compact ? Math.round(tileWidth * .76) : 450;
+    const focus = compact ? .5 : .64;
+    const degreesPerPixel = 360 / (256 * 2 ** 17);
+    const images = Array.from({length: columns}, (_, column) => {
+      const center = 92.918204 + (column + .5 - focus * columns) * tileWidth * degreesPerPixel;
+      const src = new URL('https://static-maps.yandex.ru/1.x/');
+      src.search = new URLSearchParams({ ll: `${center.toFixed(7)},56.062816`, z: '17', l: 'map', size: `${tileWidth},${height}`, lang: 'ru_RU' });
+      const image = new Image(tileWidth, height);
+      image.alt = '';
+      image.src = src;
+      return image;
+    });
+
+    try {
+      await Promise.all(images.map(image => image.decode()));
+      if (request !== requestedWidth) return;
+      mapFrame.style.setProperty('--map-ratio', `${tileWidth * columns} / ${height}`);
+      mapTiles.replaceChildren(...images);
+      mapFrame.dataset.mapProvider = 'yandex';
+    } catch {
+      if (request === requestedWidth) delete mapFrame.dataset.mapProvider;
+    }
+  }
+
+  // shortcut: legacy static images are available for the prototype. Use an approved Yandex export on launch.
+  const lazyMap = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    loadMap();
+    window.addEventListener('resize', loadMap);
+  }, { rootMargin: '240px' });
+  lazyMap.observe(mapFrame);
+}
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!isOpen));
+});
+
+mainNav.addEventListener('click', event => {
+  if (event.target.closest('a')) menuToggle.setAttribute('aria-expanded', 'false');
+});
+
+document.querySelector('.site-header').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.focus();
+  }
+});
+
+function normalize(value) {
+  return value.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/\s+/g, ' ').trim();
+}
+
+const pages = Array.from(document.querySelectorAll('[data-search]'), section => {
+  const title = section.querySelector('h1, h2, h3, summary').textContent;
+  const ownContent = section.cloneNode(true);
+  ownContent.querySelectorAll('[data-search]').forEach(child => child.remove());
+  return { id: section.id, title, text: normalize(ownContent.textContent) };
+});
+
+query.addEventListener('input', () => {
+  const term = normalize(query.value);
+  results.replaceChildren();
+
+  if (!term) {
+    searchStatus.textContent = 'Введите название раздела или ключевое слово.';
+    return;
+  }
+
+  const words = term.split(' ');
+  const matches = pages.filter(page => words.every(word => page.text.includes(word)));
+  searchStatus.textContent = matches.length ? `Найдено разделов: ${matches.length}` : 'По этому запросу ничего не найдено.';
+
+  for (const match of matches) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = hrefFor(match.id, true);
+    link.textContent = match.title;
+    item.append(link);
+    results.append(item);
+  }
+});
+
+document.querySelector('.search-button').addEventListener('click', () => search.showModal());
+search.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    search.close();
+  }
+});
+results.addEventListener('click', event => {
+  const link = event.target.closest('a');
+
+  if (link) search.close();
+});
+
+// shortcut: анкета проверяет интерфейс локально, при запуске нужен согласованный канал приёма ответов.
+document.querySelector('.survey').addEventListener('submit', event => {
+  event.preventDefault();
+  event.currentTarget.querySelector('.survey-status').textContent = 'Ответ выбран. В прототипе отправка отключена.';
+});
+
+const callbackForm = document.querySelector('.callback-form');
+const callbackPhone = callbackForm.querySelector('#callback-phone');
+callbackPhone.addEventListener('input', () => callbackPhone.setCustomValidity(''));
+
+// shortcut: форма проверяет поля локально. Для запуска нужен согласованный канал приёма заявок.
+callbackForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const digits = callbackPhone.value.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15 || /[^\d+()\s.-]/.test(callbackPhone.value)) {
+    callbackPhone.setCustomValidity('Введите телефон с кодом города или оператора.');
+    callbackPhone.reportValidity();
+    return;
+  }
+  callbackForm.reset();
+  callbackForm.querySelector('#callback-note').textContent = 'Заявка не отправлена. Для записи позвоните в мастерскую.';
+});

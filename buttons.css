@@ -1,0 +1,78 @@
+.button {
+  --ui-ink: var(--graphite);
+  --ui-paper: var(--milk);
+  --ui-accent: var(--terra);
+  --ui-accent-text: var(--milk);
+  --ui-shade: color-mix(in srgb, var(--graphite) 35%, black);
+  --ui-hover-share: 82%;
+  --ui-active-share: 68%;
+  --ui-secondary-share: 13%;
+  --ui-secondary-hover-share: 17%;
+  --ui-secondary-active-share: 20%;
+  --ui-fill: transparent;
+  --ui-border: currentColor;
+  --ui-label: var(--ui-ink);
+  color: var(--ui-label);
+  background: var(--ui-fill);
+  border-color: var(--ui-border);
+}
+:root:not([data-vision]) :is(.site-footer, .button-dark, .appointment-band, .callback-form) .button {
+  --ui-ink: var(--milk);
+  --ui-paper: var(--graphite);
+  --ui-accent: var(--milk);
+  --ui-accent-text: var(--graphite);
+  --ui-shade: var(--graphite);
+  --ui-hover-share: 88%;
+  --ui-active-share: 80%;
+  --ui-secondary-share: 6%;
+  --ui-secondary-hover-share: 9%;
+  --ui-secondary-active-share: 12%;
+}
+.button.primary {
+  --ui-fill: var(--ui-accent);
+  --ui-border: transparent;
+  --ui-label: var(--ui-accent-text);
+}
+.button.secondary {
+  --ui-border: transparent;
+  --ui-fill: color-mix(in srgb, var(--ui-ink) var(--ui-secondary-share), var(--ui-paper));
+}
+.button.secondary:is(:hover, [data-state="hover"]) {
+  --ui-fill: color-mix(in srgb, var(--ui-ink) var(--ui-secondary-hover-share), var(--ui-paper));
+}
+.button.secondary:is(:active, [data-state="active"], [aria-pressed="true"]) {
+  --ui-fill: color-mix(in srgb, var(--ui-ink) var(--ui-secondary-active-share), var(--ui-paper));
+}
+.button.primary:is(:hover, [data-state="hover"]) {
+  --ui-fill: color-mix(in srgb, var(--ui-accent) var(--ui-hover-share), var(--ui-shade));
+}
+.button.primary:is(:active, [data-state="active"]) {
+  --ui-fill: color-mix(in srgb, var(--ui-accent) var(--ui-active-share), var(--ui-shade));
+}
+.button:is(:focus-visible, [data-state="focus"]) {
+  outline: 2px solid var(--ui-ink);
+  outline-offset: 4px;
+}
+:root:not([data-page], [data-vision]) .site-header .button {
+  --ui-ink: var(--milk);
+  --ui-paper: var(--graphite);
+  --ui-border: color-mix(in srgb, var(--milk) 62%, var(--graphite));
+  --ui-fill: transparent;
+}
+:root:not([data-page], [data-vision]) .site-header .button:is(:hover, :active) { --ui-fill: #fff9f118; }
+:root:not([data-vision]) .hero .button { --ui-ink: var(--milk); }
+:root:not([data-vision]) .service:is(:hover, :focus-within) .button {
+  --ui-label: var(--milk);
+  --ui-fill: var(--terra);
+  --ui-ink: var(--milk);
+}
+:root:not([data-vision]) .service .button:hover { --ui-fill: color-mix(in srgb, var(--terra) 84%, var(--ui-shade)); }
+:root:not([data-vision]) .service .button:active { --ui-fill: color-mix(in srgb, var(--terra) 70%, var(--ui-shade)); }
+.button:is(:disabled, [data-state="disabled"]) {
+  --ui-fill: color-mix(in srgb, var(--ui-ink) 11%, var(--ui-paper));
+  --ui-border: transparent;
+  --ui-label: color-mix(in srgb, var(--ui-ink) 80%, var(--ui-paper));
+  cursor: default;
+  box-shadow: none;
+}
+.button-sample { pointer-events: none; }

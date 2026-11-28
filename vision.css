@@ -1,0 +1,98 @@
+.vision-toggle[aria-expanded="true"] { box-shadow: inset 0 0 0 1px currentColor; }
+.vision-panel {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  border-top: 1px solid currentColor;
+  padding-block: 16px 20px;
+}
+.vision-panel label { display: grid; gap: 5px; max-width: 100%; }
+.vision-panel select { min-width: 0; max-width: 100%; }
+.vision-panel .vision-scheme { font-size: .85em; max-width: 26ch; }
+.vision-panel .vision-images {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 9px;
+}
+.vision-images input { width: 1em; height: 1em; min-height: unset; accent-color: var(--graphite); }
+
+:root[data-vision] {
+  --milk: #fff;
+  --graphite: #111;
+  --terra: var(--graphite);
+  --line: var(--graphite);
+  --line-strong: var(--graphite);
+  --tint: var(--milk);
+  --surface: var(--milk);
+  color-scheme: light;
+}
+:root[data-vision="dark"] { --milk: #111; --graphite: #fff; --vision-logo-paper: var(--brand-graphite); color-scheme: dark; }
+:root[data-vision="blue"] { --milk: #e3f5ff; --graphite: #102849; --vision-logo-paper: var(--brand-milk); }
+:root[data-vision-size="medium"] { font-size: 150%; }
+:root[data-vision-size="large"] { font-size: 200%; }
+[data-vision] body { font: 500 1rem/1.55 Raleway, Arial, sans-serif; overflow-wrap: anywhere; }
+[data-vision] :is(h1,h2,h3) { letter-spacing: 0; }
+[data-vision-spacing="wide"] :is(h1,h2,h3, a, p, label, button, dt, dd) { letter-spacing: .035em; }
+[data-vision] :is(.hero h1, .page-title) { font-size: 2rem; }
+[data-vision] main h2 { font-size: 1.6rem; }
+[data-vision] main h3 { font-size: 1.25rem; }
+[data-vision] .section-head { display: flex; flex-wrap: wrap; align-items: baseline; }
+[data-vision] .header-inner { display: flex; flex-wrap: wrap; padding-bottom: 10px; }
+[data-vision] .header-tools { max-width: 100%; flex-wrap: wrap; }
+[data-vision] .header-tools .call-button { width: 44px; padding-inline: 0; }
+[data-vision] .header-tools .call-button span { display: none; }
+[data-vision] .main-nav { flex-wrap: wrap; }
+[data-vision] .main-nav a { white-space: normal; font-size: 1rem; }
+[data-vision] :is(.doctor-card, .resource-list a, .service, .guide-entry, .price-table, .vision-panel select) {
+  border: 1px solid currentColor;
+}
+[data-vision] :is(.service, .resource-list a, .guide-entry) { padding: 16px; }
+[data-vision] .site-footer {
+  background: var(--milk);
+  color: var(--graphite);
+  border: 1px solid var(--graphite);
+}
+[data-vision] .site-footer .button,
+[data-vision] .button {
+  --ui-ink: var(--graphite);
+  --ui-paper: var(--milk);
+  --ui-accent: var(--graphite);
+  --ui-accent-text: var(--milk);
+  --ui-shade: var(--graphite);
+  --ui-border: var(--graphite);
+}
+[data-vision] .button.primary { --ui-label: var(--milk); }
+[data-vision] .appointment-band { background: var(--milk); color: var(--graphite); border-top: 1px solid currentColor; }
+[data-vision] .appointment-band .button { --ui-ink: var(--graphite); --ui-paper: var(--milk); --ui-accent: var(--graphite); --ui-accent-text: var(--milk); }
+html[data-vision-size="large"][data-page="patients"] .patient-content,
+[data-vision-size="large"] .appointment-inner { grid-template-columns: minmax(0, 1fr); }
+[data-vision="light"] [data-logo="reverse"], [data-vision="blue"] [data-logo="reverse"],
+:root:not([data-vision="dark"]) [data-logo="dark-mode"],
+:root:not([data-vision]) [data-logo="contrast-light"], [data-vision="dark"] [data-logo="contrast-light"] { display: none; }
+[data-vision="dark"] [data-logo="standard"] { display: none; }
+[data-vision] :is(.logo, .footer-logo) { padding: 9px 8px; background: var(--vision-logo-paper, var(--milk)); }
+[data-vision] .hero { background: var(--milk); }
+[data-vision] .hero-inner { min-height: 0; }
+[data-vision] .hero-photo { width: min(100%, 46vh); }
+[data-vision-images="hide"] :is(.hero-photo, .about-photo, .doctor-photo, .visit-map-frame) { display: none; }
+[data-vision-images="hide"] :is(.hero-inner, .about-inner) { grid-template-columns: minmax(0, 1fr); }
+[data-vision-images="hide"] .doctor-experience { position: static; width: fit-content; }
+
+[data-vision] .visit-booking { background: var(--milk); color: var(--graphite); border: 1px solid currentColor; }
+
+@media (max-width: 1120px) {
+  [data-vision] .main-nav { width: 100%; order: 1; margin: 0; }
+}
+@media (max-width: 740px) {
+  .vision-panel { align-items: stretch; }
+  .vision-panel label { flex: 1 1 min(100%, 250px); }
+  [data-vision] :is(.hero-inner, .about-inner, .visit-booking, .resources, .resource-section),
+  html[data-vision]:not([data-page]) #doctors,
+  html[data-vision] #doctors .doctor-grid { grid-template-columns: minmax(0, 1fr); }
+}
+[data-vision-size="large"] :is(.hero-inner, .about-inner, .visit-booking, .services-grid, .resource-list, .resource-section, .split),
+html[data-vision-size="large"]:not([data-page]) #doctors,
+html[data-vision-size="large"] #doctors .doctor-grid { grid-template-columns: minmax(0, 1fr); }
+[data-vision-size="large"] :is(.record, .footer-inner) { grid-template-columns: minmax(0, 1fr); }
