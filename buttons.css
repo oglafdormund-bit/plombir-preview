@@ -16,7 +16,7 @@
   background: var(--ui-fill);
   border-color: var(--ui-border);
 }
-:root:not([data-vision]) :is(.site-footer, .button-dark, .callback-form) .button {
+:root:not([data-vision]) :is(.site-footer, .button-dark, #visit .callback-form) .button {
   --ui-ink: var(--milk);
   --ui-paper: var(--graphite);
   --ui-accent: var(--milk);

@@ -8,7 +8,8 @@ const searchStatus = document.querySelector('#search-status');
 const sections = [...document.querySelectorAll('main > section[id]')];
 const route = new URLSearchParams(location.search);
 const requestedPage = route.get('page') || document.documentElement.dataset.screen;
-const openedPage = sections.find(section => section.id === requestedPage);
+const pageId = requestedPage === 'visit' ? 'contacts' : requestedPage;
+const openedPage = sections.find(section => section.id === pageId);
 
 function hrefFor(id, separatePage = false) {
   const target = document.getElementById(id);
@@ -55,7 +56,14 @@ if (openedPage) {
 
 if (openedPage?.id === 'contacts') {
   document.querySelector('#contact-route').append(document.querySelector('.visit-map-frame'));
-  openedPage.append(document.querySelector('#booking'));
+  const booking = document.querySelector('#booking');
+  booking.querySelector('[data-home-booking]').hidden = true;
+  booking.querySelector('[data-contacts-booking]').hidden = false;
+  booking.setAttribute('aria-labelledby', 'contact-booking-title');
+  openedPage.append(booking);
+  if (requestedPage === 'visit') {
+    location.replace(hrefFor(location.hash === '#booking' ? 'booking' : 'contact-entry', true));
+  }
 }
 
 // Old shared links can still identify content that moved to another page.
@@ -65,7 +73,7 @@ if (requestedPage && !openedPage) {
     location.replace(hrefFor(legacyTarget.id, true));
   }
 }
-if (location.hash) {
+if (location.hash && requestedPage !== 'visit') {
   const oldId = location.hash.slice(1);
   const target = document.getElementById(oldId === 'appointment' ? 'first-visit' : oldId);
   const destination = sections.find(section => section.contains(target));
@@ -117,7 +125,6 @@ function actionIcon(name) {
 // shortcut: the clinic supplies the approved files, previews and file sizes when available.
 for (const card of document.querySelectorAll('.document-card[data-pdf]')) {
   const title = card.querySelector('.document-title').textContent;
-  const status = card.querySelector('.document-status');
   const actions = document.createElement('div');
   actions.className = 'actions document-actions';
 
@@ -148,7 +155,7 @@ for (const card of document.querySelectorAll('.document-card[data-pdf]')) {
     image.loading = 'lazy';
     card.querySelector('.document-thumb').replaceChildren(image);
   }
-  status.replaceWith(actions);
+  card.querySelector('.document-info').append(actions);
 }
 
 for (const link of document.querySelectorAll('a[href]')) {
@@ -391,7 +398,7 @@ results.addEventListener('click', event => {
 // shortcut: анкета проверяет интерфейс локально, при запуске нужен согласованный канал приёма ответов.
 document.querySelector('.survey').addEventListener('submit', event => {
   event.preventDefault();
-  event.currentTarget.querySelector('.survey-status').textContent = 'Ответ выбран. В прототипе отправка отключена.';
+  event.currentTarget.querySelector('.survey-status').textContent = 'Ответ не отправлен.';
 });
 
 const callbackForm = document.querySelector('.callback-form');
