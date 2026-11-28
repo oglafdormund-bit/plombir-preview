@@ -9,7 +9,7 @@
   <script src="vision.js?v=dbc1d953bb54"></script>
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css?v=7565073a4387">
-  <link rel="stylesheet" href="screens.css?v=d676bd995373">
+  <link rel="stylesheet" href="screens.css?v=bac4ec5e211d">
   <link rel="stylesheet" href="buttons.css?v=d53e10a510ad">
   <link rel="stylesheet" href="vision.css?v=31824821ffe9">
   <script src="prototype.js?v=84ecf84dccfb" defer></script>
@@ -107,7 +107,6 @@
       <label class="vision-images"><input type="checkbox" name="images" checked> Показывать фото</label>
       <button class="button secondary" type="button" data-vision-off>Обычная версия</button>
     </form>
-    <p class="wrap preview-note"><strong>Демонстрационный сайт.</strong> * Вымышленные сведения: цены, графики и примеры работы клиники.</p>
   </header>
 
   <main id="main" tabindex="-1">
@@ -122,7 +121,6 @@
           <div class="hero-actions">
             <a class="button primary" href="#booking">Записаться на консультацию</a>
           </div>
-          <a class="hero-address" href="#visit">ул. Урванцева, 21, пом.&nbsp;31 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-photo">
           <img class="hero-image" src="assets/clinician.webp" width="1025" height="1820" alt="Врач в стоматологической форме" fetchpriority="high">
@@ -133,7 +131,7 @@
     <section class="section wrap feature-section" id="services" aria-labelledby="services-title" data-search>
       <div class="section-head">
         <h2 id="services-title">Услуги</h2>
-        <a class="button secondary" href="#service-catalog" data-page-link>Все услуги</a><a class="button secondary" href="#prices">Прайс</a>
+        <div class="actions"><a class="button secondary" href="#service-catalog" data-page-link>Все услуги</a><a class="button secondary" href="#prices">Прайс</a></div>
       </div>
       <div class="services-grid">
         <article class="service" id="consultation" data-search>
@@ -311,7 +309,7 @@
         <div class="service-step-list"><section><h3>Осмотр</h3><p data-demo>* Расскажите, что изменилось и есть ли предыдущие снимки или заключения.</p></section><section><h3>Решение</h3><p data-demo>* На консультации можно обсудить несколько вариантов и попросить объяснить предварительную смету.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="diagnostika-doctor"><h3>Кто принимает</h3><p data-demo>* В демонстрационном сценарии Ольга Борисовна Нассонова консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-nassonova">Сведения о враче</a></div></section>
+        <section id="diagnostika-doctor"><h3>Кто принимает</h3><p data-demo>* Ольга Борисовна Нассонова консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-nassonova">Сведения о враче</a></div></section>
         <section id="diagnostika-cost"><h3>Примеры цен</h3><ul class="mini-prices" data-prices-from="price-diagnostika"><li><span data-demo></span><strong data-demo></strong></li><li><span data-demo></span><strong data-demo></strong></li></ul><div class="actions"><a class="button secondary" href="#price-diagnostika">Весь прайс по направлению</a></div></section>
       </div>
       <section class="service-question"><h3>Можно ли прийти со снимком из другой клиники?</h3><p data-demo>* Можно принести имеющиеся снимки и заключения. Врач скажет, подходят ли они для планирования.</p></section>
@@ -335,7 +333,7 @@
         <div class="service-step-list"><section><h3>Кариес</h3><p data-demo>* При повреждении зуба врач объясняет, какую часть нужно восстановить и какой объём работы входит в выбранную позицию.</p></section><section><h3>Старая пломба</h3><p data-demo>* При осмотре можно проверить, нужна ли замена пломбы, и обсудить альтернативы при большом дефекте.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="terapiya-doctor"><h3>Кто принимает</h3><p data-demo>* В демонстрационном сценарии Ольга Борисовна Нассонова консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-nassonova">Сведения о враче</a></div></section>
+        <section id="terapiya-doctor"><h3>Кто принимает</h3><p data-demo>* Ольга Борисовна Нассонова консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-nassonova">Сведения о враче</a></div></section>
         <section id="terapiya-cost"><h3>Примеры цен</h3><ul class="mini-prices" data-prices-from="price-terapiya"><li><span data-demo></span><strong data-demo></strong></li><li><span data-demo></span><strong data-demo></strong></li></ul><div class="actions"><a class="button secondary" href="#price-terapiya">Весь прайс по направлению</a></div></section>
       </div>
       <section class="service-question"><h3>Можно ли сразу восстановить зуб?</h3><p data-demo>* Объём лечения и возможность выполнить его на первом визите врач определяет после осмотра.</p></section>
@@ -356,10 +354,10 @@
       </nav>
       <div class="service-explanation" id="gigiena-process">
         <div><h3>Что входит в визит</h3><p data-demo>* Приём начинается с осмотра. Врач определяет объём чистки и обсуждает чувствительность. В конце показывает места, которым дома стоит уделить внимание, и подбирает средства ухода.</p></div>
-        <div class="service-step-list"><section><h3>Комплексная процедура</h3><p data-demo>* В пример входит удаление налёта и камня на обеих челюстях и полировка.</p></section><section><h3>Уход после визита</h3><p data-demo>* Спросите врача о щётке, межзубном уходе и подходящей периодичности повторных визитов.</p></section></div>
+        <div class="service-step-list"><section><h3>Комплексная процедура</h3><p data-demo>* Комплекс включает удаление налёта и камня на обеих челюстях и полировка.</p></section><section><h3>Уход после визита</h3><p data-demo>* Спросите врача о щётке, межзубном уходе и подходящей периодичности повторных визитов.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="gigiena-doctor"><h3>Кто принимает</h3><p data-demo>* В демонстрационном сценарии Ольга Борисовна Нассонова консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-nassonova">Сведения о враче</a></div></section>
+        <section id="gigiena-doctor"><h3>Кто принимает</h3><p data-demo>* Ольга Борисовна Нассонова консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-nassonova">Сведения о враче</a></div></section>
         <section id="gigiena-cost"><h3>Примеры цен</h3><ul class="mini-prices" data-prices-from="price-gigiena"><li><span data-demo></span><strong data-demo></strong></li><li><span data-demo></span><strong data-demo></strong></li></ul><div class="actions"><a class="button secondary" href="#price-gigiena">Весь прайс по направлению</a></div></section>
       </div>
       <section class="service-question"><h3>Как понять, какой объём чистки нужен?</h3><p data-demo>* На осмотре врач уточнит, достаточно ли чистки одной челюсти или стоит запланировать комплексную процедуру.</p></section>
@@ -380,10 +378,10 @@
       </nav>
       <div class="service-explanation" id="ortopediya-process">
         <div><h3>Как подбирают конструкцию</h3><p data-demo>* На консультации врач оценивает состояние зубов и обсуждает подходящие конструкции. В плане можно отдельно показать подготовку, изготовление, примерку и установку.</p></div>
-        <div class="service-step-list"><section><h3>Коронка на зуб</h3><p data-demo>* Врач обсуждает материал, число визитов и необходимость дополнительных этапов.</p></section><section><h3>Конструкция на импланте</h3><p data-demo>* В плане указывают, какая часть стоимости относится к коронке и какие работы учитываются отдельно.</p></section></div>
+        <div class="service-step-list"><section><h3>Коронка на зуб</h3><p data-demo>* Врач обсуждает материал, число визитов и необходимость дополнительных этапов.</p></section><section><h3>Конструкция на импланте</h3><p data-demo>* В плане указывают, какая сумма относится к коронке и что оплачивается отдельно.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="ortopediya-doctor"><h3>Кто принимает</h3><p data-demo>* В демонстрационном сценарии Николай Викторович Свищев консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-svishchev">Сведения о враче</a></div></section>
+        <section id="ortopediya-doctor"><h3>Кто принимает</h3><p data-demo>* Николай Викторович Свищев консультирует по этому направлению.</p><div class="actions"><a class="button secondary" href="#profile-svishchev">Сведения о враче</a></div></section>
         <section id="ortopediya-cost"><h3>Примеры цен</h3><ul class="mini-prices" data-prices-from="price-ortopediya"><li><span data-demo></span><strong data-demo></strong></li><li><span data-demo></span><strong data-demo></strong></li></ul><div class="actions"><a class="button secondary" href="#price-ortopediya">Весь прайс по направлению</a></div></section>
       </div>
       <section class="service-question"><h3>Сколько раз нужно прийти?</h3><p data-demo>* Число визитов зависит от конструкции. На консультации можно попросить план визитов и узнать, на каком этапе согласуют примерку.</p></section>
@@ -404,13 +402,13 @@
       </nav>
       <div class="service-explanation" id="hirurgiya-process">
         <div><h3>Что обсуждают до процедуры</h3><p data-demo>* Врач оценивает зуб и обсуждает возможный объём вмешательства. До начала лечения можно уточнить состав цены, а после приёма получить индивидуальные рекомендации и время контроля.</p></div>
-        <div class="service-step-list"><section><h3>Удаление</h3><p data-demo>* В прайсе можно различать стандартное и сложное удаление. Объём врач оценивает на осмотре.</p></section><section><h3>Контроль</h3><p data-demo>* После процедуры врач поясняет, как связаться с клиникой и нужен ли контрольный визит.</p></section></div>
+        <div class="service-step-list"><section><h3>Удаление</h3><p data-demo>* В прайсе стандартное и сложное удаление указаны отдельно. Объём врач оценивает на осмотре.</p></section><section><h3>Контроль</h3><p data-demo>* После процедуры врач поясняет, как связаться с клиникой и нужен ли контрольный визит.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="hirurgiya-doctor"><h3>Кто принимает</h3><p data-demo>* В демонстрационном сценарии администратор подбирает стоматолога-хирурга.</p></section>
+        <section id="hirurgiya-doctor"><h3>Кто принимает</h3><p data-demo>* Администратор подберёт стоматолога-хирурга.</p></section>
         <section id="hirurgiya-cost"><h3>Примеры цен</h3><ul class="mini-prices" data-prices-from="price-hirurgiya"><li><span data-demo></span><strong data-demo></strong></li><li><span data-demo></span><strong data-demo></strong></li></ul><div class="actions"><a class="button secondary" href="#price-hirurgiya">Весь прайс по направлению</a></div></section>
       </div>
-      <section class="service-question"><h3>Можно ли записаться только на консультацию?</h3><p data-demo>* Скажите администратору, что хотите сначала обсудить варианты. В демонстрационном сценарии консультация указана отдельно от удаления.</p></section>
+      <section class="service-question"><h3>Можно ли записаться только на консультацию?</h3><p data-demo>* Скажите администратору, что хотите сначала обсудить варианты. Консультация указана в прайсе отдельно от удаления.</p></section>
       <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
     </section>
 
@@ -427,14 +425,14 @@
         <a class="text-action" href="#implantaciya-process">Как проходит приём</a> <a class="text-action" href="#implantaciya-doctor">Кто принимает</a> <a class="text-action" href="#implantaciya-cost">Сколько стоит</a>
       </nav>
       <div class="service-explanation" id="implantaciya-process">
-        <div><h3>Из чего складывается восстановление</h3><p data-demo>* На первом приёме обсуждают план восстановления. В макете установки импланта, ортопедическая часть и контроль показаны как отдельные этапы. Состав и последовательность лечения определяет врач.</p></div>
+        <div><h3>Из чего складывается восстановление</h3><p data-demo>* На первом приёме обсуждают план восстановления. В плане отдельно отмечают установку импланта, ортопедический этап и контроль. Состав и последовательность лечения определяет врач.</p></div>
         <div class="service-step-list"><section><h3>Консультация и план</h3><p data-demo>* На осмотре специалисты обсуждают варианты и объясняют, какие исследования понадобятся.</p></section><section><h3>Хирургический этап</h3><p data-demo>* Установка импланта показана отдельной строкой. Дополнительные работы согласуются по плану.</p></section><section><h3>Ортопедический этап</h3><p data-demo>* Установка коронки показана отдельно. Пациент видит, что именно включено в пример сметы.</p></section></div>
       </div>
       <div class="service-next">
         <section id="implantaciya-doctor"><h3>Кто принимает</h3><p data-demo>* Ортопедическую часть можно обсудить с Николаем Викторовичем Свищевым. Для хирургического этапа администратор подберёт профильного врача.</p><div class="actions"><a class="button secondary" href="#profile-svishchev">Сведения об ортопеде</a></div></section>
         <section id="implantaciya-cost"><h3>Примеры цен</h3><ul class="mini-prices" data-prices-from="price-implantaciya"><li><span data-demo></span><strong data-demo></strong></li><li><span data-demo></span><strong data-demo></strong></li></ul><div class="actions"><a class="button secondary" href="#price-implantaciya">Весь прайс по направлению</a></div></section>
       </div>
-      <section class="service-question"><h3>Коронка входит в стоимость установки импланта?</h3><p data-demo>* В демонстрационном прайсе это две отдельные позиции. Итоговую смету составляют по плану восстановления.</p></section>
+      <section class="service-question"><h3>Коронка входит в стоимость установки импланта?</h3><p data-demo>* В прайсе это две отдельные позиции. Итоговую смету составляют по плану восстановления.</p></section>
       <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
     </section>
 
@@ -615,8 +613,8 @@
       <header class="section-head"><h2 id="feedback-title">Обращения, отзывы и анкета</h2></header>
       <div class="topic-content"><section id="appeals" data-search><h3>Как направить обращение</h3><p data-demo>* Обращение можно оставить у администратора. Укажите, как с вами связаться. Для обсуждения вопроса с руководителем попросите записать на личный приём.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a><a class="button secondary" href="mailto:Luxstomatologia@mail.ru">Написать в клинику</a><a href="#supervision" class="button secondary">Контролирующие органы</a></div></section>
       <section id="reviews" data-search><h3>Отзывы о мастерской</h3><div class="actions"><a class="button secondary" href="https://2gis.ru/krasnoyarsk/firm/70000001038374368/tab/reviews">Отзывы в 2ГИС</a><a class="button secondary" href="https://yandex.ru/maps/org/plombir/69698204633/reviews/">Отзывы в Яндексе</a></div></section>
-      <section id="quality-survey" data-search><h3>Анкета качества</h3><form class="survey" aria-labelledby="survey-title">
-              <h4 id="survey-title">Оценить условия приёма</h4><p>Демонстрационная анкета. Ответы не отправляются.</p>
+      <section id="quality-survey" data-search><h3 id="survey-title">Анкета качества</h3><form class="survey" aria-labelledby="survey-title">
+              <p>Демонстрационная анкета. Ответы не отправляются.</p>
               <label for="rating">Насколько удобно было записаться на приём?</label>
               <select id="rating" required>
                 <option value="">Выберите ответ</option>
@@ -828,7 +826,7 @@
         </section>
       </div>
     </section>
-<section class="wrap section detail-screen" id="privacy" data-route="privacy/" aria-labelledby="privacy-title" data-page-only data-search><header class="section-head"><h2 id="privacy-title">Персональные данные</h2></header><div class="detail-grid"><article class="detail-panel"><h3>Обратный звонок</h3><p>В этой версии форма проверяет введённые поля на устройстве. Имя и телефон не передаются администратору.</p><div class="actions"><a class="button secondary" href="#callback-consent">Согласие для формы</a></div></article><article class="detail-panel"><h3>Настройки браузера</h3><p>Выбранные настройки версии для слабовидящих сохраняются на устройстве. Сайт размещён на GitHub Pages. Можно отдельно разрешить загрузку изображений карты Яндекса.</p><div class="actions"><a class="button secondary" href="#cookies">Cookies и локальные данные</a></div></article></div><p>Публичные документы об обработке данных</p><ul class="document-cards">
+<section class="wrap section detail-screen" id="privacy" data-route="privacy/" aria-labelledby="privacy-title" data-page-only data-search><header class="section-head"><h2 id="privacy-title">Персональные данные</h2></header><div class="detail-grid"><article class="detail-panel"><h3>Обратный звонок</h3><p>В этой версии форма проверяет введённые поля на устройстве. Имя и телефон не передаются администратору.</p><div class="actions"><a class="button secondary" href="#callback-consent">Согласие для формы</a></div></article><article class="detail-panel"><h3>Настройки браузера</h3><p>Выбранные настройки версии для слабовидящих сохраняются на устройстве. Можно отдельно разрешить загрузку изображений карты Яндекса.</p><div class="actions"><a class="button secondary" href="#cookies">Cookies и локальные данные</a></div></article></div><p>Публичные документы об обработке данных</p><ul class="document-cards">
           <li class="document-card">
             <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
             <div class="document-info">
@@ -856,7 +854,7 @@
             </div>
           </li>
         </ul><div class="actions"><a class="button secondary" href="#privacy">Персональные данные</a><a class="button secondary" href="#booking">Вернуться к форме</a></div></section>
-<section class="wrap section detail-screen" id="cookies" data-route="cookies/" aria-labelledby="cookies-title" data-page-only data-search><header class="section-head"><h2 id="cookies-title">Cookies и локальные данные</h2></header><p class="detail-intro">Настройки чтения сохраняются в браузере, чтобы выбранный размер текста и контраст действовали при следующем посещении.</p><div class="detail-grid"><article class="detail-panel"><h3>Хранилище настроек</h3><p>Параметры записываются в localStorage под именем plombir-vision. Их можно удалить в настройках браузера для этого сайта.</p></article><article class="detail-panel"><h3>Карта и внешние сайты</h3><p>По умолчанию показывается локальная схема проезда. При включении слоя Яндекса браузер запрашивает изображения карты у Яндекса. Выбор сохраняется на этом устройстве. Форма обратного звонка работает локально.</p><label><input type="checkbox" id="enable-map"> Загружать карту Яндекса</label></article></div><div class="actions"><a class="button secondary" href="#privacy">Персональные данные</a></div></section>
+<section class="wrap section detail-screen" id="cookies" data-route="cookies/" aria-labelledby="cookies-title" data-page-only data-search><header class="section-head"><h2 id="cookies-title">Cookies и локальные данные</h2></header><p class="detail-intro">Настройки чтения сохраняются в браузере, чтобы выбранный размер текста и контраст действовали при следующем посещении.</p><div class="detail-grid"><article class="detail-panel"><h3>Хранилище настроек</h3><p>Размер текста, контраст и другие настройки чтения сохраняются в браузере. Их можно удалить в настройках данных этого сайта.</p></article><article class="detail-panel"><h3>Карта и внешние сайты</h3><p>По умолчанию показывается локальная схема проезда. При включении слоя Яндекса браузер запрашивает изображения карты у Яндекса. Выбор сохраняется на этом устройстве. Форма обратного звонка работает локально.</p><label><input type="checkbox" id="enable-map"> Загружать карту Яндекса</label></article></div><div class="actions"><a class="button secondary" href="#privacy">Персональные данные</a></div></section>
   </main>
 
   <footer class="site-footer">
@@ -891,6 +889,7 @@
         <h2>Сайт</h2>
         <a href="#sitemap">Карта сайта</a>
         <a href="#privacy">Обработка персональных данных</a><a href="#cookies">Cookies и настройки</a>
+        <p class="footer-preview-note">* Пример для макета</p>
       </nav>
     </div>
     <div class="wrap footer-bottom">
