@@ -119,34 +119,41 @@ function withSelection(href, {service, doctor} = {}) {
   return url.href;
 }
 
-const serviceId = route.get('service');
-const doctorId = route.get('doctor');
-const serviceFromUrl = serviceId && document.getElementById(serviceId);
-const doctorFromUrl = doctorId && document.getElementById(doctorId);
-const selectedService = serviceFromUrl?.matches?.('.service, .service-detail') ? serviceFromUrl : null;
-const selectedDoctor = doctorFromUrl?.matches?.('.team-profile') ? doctorFromUrl : null;
+const doctorsByDirection = {
+  diagnostika: 'profile-nassonova', terapiya: 'profile-nassonova', gigiena: 'profile-nassonova',
+  ortopediya: 'profile-svishchev', implantaciya: 'profile-svishchev',
+};
+function directionFor(service) {
+  if (!service) return '';
+  if (service.classList.contains('service-detail')) return service.id.replace(/^service-/, '');
+  return service.querySelector('[data-price-for]')?.dataset.priceFor.replace(/^price-/, '');
+}
+
+function bookingChoice(params) {
+  const service = document.getElementById(params.get('service') || '');
+  const doctor = document.getElementById(params.get('doctor') || '');
+  const chosenService = service?.matches('.service, .service-detail') ? service : null;
+  const chosenDoctor = doctor?.matches('.team-profile') ? doctor : null;
+  return {
+    service: chosenService,
+    doctor: chosenDoctor && (!chosenService || doctorsByDirection[directionFor(chosenService)] === chosenDoctor.id)
+      ? chosenDoctor : null,
+  };
+}
+
+const {service: selectedService} = bookingChoice(route);
 const selection = document.querySelector('.booking-selection');
+const booking = document.querySelector('#booking');
+const bookingDialog = document.querySelector('#booking-dialog');
+const callbackForm = document.querySelector('.callback-form');
 
-for (const link of document.querySelectorAll('main a[href$="#booking"]')) {
-  const service = link.closest('.service, .service-detail');
-  const doctor = link.closest('.team-profile, .doctor-card');
-  const profile = doctor?.querySelector('a[href*="#profile-"]')?.hash.slice(1) || doctor?.id;
-  if (service || profile) {
-    link.href = withSelection(hrefFor('booking', true), {
-      service: service?.id || selectedService?.id,
-      doctor: profile,
-    });
-  }
-}
-
-for (const link of document.querySelectorAll('.service-detail a[href*="#profile-"]')) {
-  link.href = withSelection(link.href, {service: link.closest('.service-detail').id});
-}
-
-if (selectedService || selectedDoctor) {
-  const name = selectedService?.querySelector('.service-name, h1, h2')?.textContent.trim();
-  const doctor = selectedDoctor?.querySelector('h3').textContent.trim();
-  for (const [label, value] of [['Услуга', name], ['Врач', doctor]]) {
+function renderBooking(params) {
+  const {service, doctor} = bookingChoice(params);
+  selection.replaceChildren();
+  for (const [label, value] of [
+    ['Услуга', service?.querySelector('.service-name, h1, h2')?.textContent.trim()],
+    ['Врач', doctor?.querySelector('h3')?.textContent.trim()],
+  ]) {
     if (!value) continue;
     const line = document.createElement('p');
     const field = document.createElement('strong');
@@ -154,8 +161,66 @@ if (selectedService || selectedDoctor) {
     line.append(field, ' ', value);
     selection.append(line);
   }
-  selection.hidden = false;
+  selection.hidden = !selection.childElementCount;
 }
+
+function setBookingLink(link, data) {
+  const home = new URL(location.href);
+  home.search = '';
+  home.hash = 'booking';
+  link.href = withSelection(openedPage ? hrefFor('booking', true) : home, data);
+  link.dataset.openBooking = '';
+  if (openedPage) link.setAttribute('aria-haspopup', 'dialog');
+}
+
+for (const link of document.querySelectorAll('main a[href$="#booking"]')) {
+  const service = link.closest('.service, .service-detail');
+  const doctor = link.closest('.team-profile, .doctor-card');
+  const profile = link.dataset.bookDoctor || doctor?.querySelector('a[href*="#profile-"]')?.hash.slice(1) || doctor?.id;
+  const inherited = profile && doctorsByDirection[directionFor(selectedService)] === profile ? selectedService : null;
+  const chosenService = link.dataset.bookService || service?.id || inherited?.id;
+  if (chosenService || profile) setBookingLink(link, {service: chosenService, doctor: profile});
+}
+
+for (const link of document.querySelectorAll('.service-detail a[href*="#profile-"]')) {
+  link.href = withSelection(link.href, {service: link.closest('.service-detail').id});
+}
+
+function plainClick(event) {
+  return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-open-booking]');
+  if (!link || !plainClick(event)) return;
+  event.preventDefault();
+  renderBooking(new URL(link.href).searchParams);
+  if (!openedPage) {
+    if (link.href !== location.href) history.pushState(null, '', link.href);
+    const destination = matchMedia('(max-width: 780px)').matches ? callbackForm : booking;
+    destination.scrollIntoView({block:'start'});
+    destination.focus({preventScroll:true});
+  } else {
+    bookingDialog.querySelector('.booking-dialog-form').append(callbackForm);
+    bookingDialog.showModal();
+  }
+});
+
+const checklist = document.querySelector('#before-visit p').textContent;
+for (const node of document.querySelectorAll('.booking-preparation p, [data-visit-checklist]')) {
+  node.textContent = checklist;
+}
+for (const node of document.querySelectorAll('[data-payment-methods]')) {
+  node.textContent = document.querySelector('#payment-methods').textContent;
+}
+renderBooking(route);
+if (!openedPage) window.addEventListener('popstate', () => renderBooking(new URLSearchParams(location.search)));
+
+for (const target of document.querySelectorAll('[data-doctor-schedule]')) {
+  const profile = document.getElementById(target.dataset.doctorSchedule);
+  target.append(profile.querySelector('.profile-role').cloneNode(true), profile.querySelector('.profile-schedule').cloneNode(true));
+}
+document.querySelector('#appeals-supervision').append(document.querySelector('#supervision ul').cloneNode(true));
 
 function actionIcon(name) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -239,23 +304,36 @@ const priceBook = document.querySelector('#price-book');
 const priceDoctor = document.querySelector('#price-doctor');
 const commonSearchTerms = [
   ['корон'], ['пломб'], ['чист', 'гигиен'], ['сним', 'рентген'],
-  ['удал', 'вырв'], ['леч', 'терап'], ['имплант'],
+  ['удал', 'вырв'], ['леч', 'терап'], ['имплант'], ['оплат', 'оплачив'],
 ];
-const doctorsByDirection = {
-  diagnostika: 'profile-nassonova', terapiya: 'profile-nassonova', gigiena: 'profile-nassonova',
-  ortopediya: 'profile-svishchev', implantaciya: 'profile-svishchev',
-};
-for (const summary of document.querySelectorAll('[data-price-for], [data-prices-from]')) {
-  const source = document.getElementById(summary.dataset.priceFor || summary.dataset.pricesFrom);
-  const rows = source.querySelectorAll('[data-price-row]');
-  if (summary.dataset.priceFor) {
-    summary.textContent = rows[Number(summary.dataset.priceIndex || 0)].cells[2].textContent + ' ₽';
-    continue;
-  }
-  for (const [index, item] of Array.from(summary.children).entries()) {
-    const [name, unit, amount] = rows[index].cells;
-    item.querySelector('span').textContent = name.textContent;
-    item.querySelector('strong').textContent = amount.textContent + ' ₽ / ' + unit.textContent.replace(/^\*\s*/, '');
+for (const summary of document.querySelectorAll('[data-price-for], [data-price-item]')) {
+  const {priceFor, priceItem} = summary.dataset;
+  const row = priceItem ? document.getElementById(priceItem) : document.querySelector('#' + priceFor + ' [data-price-row]');
+  summary.textContent = row.cells[2].textContent + ' ₽';
+}
+
+function fillRate(container, row, showUnit = false) {
+  const [name, unit, amount] = row.cells;
+  const label = document.createElement('span');
+  const price = document.createElement('strong');
+  label.dataset.demo = '';
+  price.dataset.demo = '';
+  label.textContent = name.textContent;
+  price.textContent = amount.textContent + ' ₽';
+  if (showUnit) price.append(' / ' + unit.textContent.replace(/^\*\s*/, ''));
+  container.append(label, price);
+}
+
+for (const rate of document.querySelectorAll('[data-catalog-rate]')) {
+  fillRate(rate, document.getElementById(rate.dataset.catalogRate));
+}
+for (const list of document.querySelectorAll('[data-prices-from]')) {
+  for (const row of document.querySelectorAll('#' + list.dataset.pricesFrom + ' [data-price-row]')) {
+    if (list.hasAttribute('data-remaining-rates') &&
+        list.closest('.catalog-card').querySelector('[data-catalog-rate]').dataset.catalogRate === row.id) continue;
+    const item = document.createElement('li');
+    fillRate(item, row, true);
+    list.append(item);
   }
 }
 function filterPrices() {
@@ -281,7 +359,7 @@ function filterPrices() {
   priceReset.hidden = !priceQuery.value && !priceGroup.value;
   const direction = priceGroup.value || (matchingDirections.length === 1 ? matchingDirections[0] : '');
   const service = direction ? 'service-' + direction : '';
-  priceBook.href = withSelection(hrefFor('booking', true), {service});
+  setBookingLink(priceBook, {service});
   if (direction === 'hirurgiya') {
     priceDoctor.href = document.querySelector('.call-button').href;
     priceDoctor.classList.add('action-link');
@@ -447,7 +525,10 @@ const pages = Array.from(document.querySelectorAll('[data-search]'), section => 
   const ownContent = section.cloneNode(true);
   ownContent.querySelectorAll('[data-search], .catalog-card').forEach(child => child.remove());
   const snippets = Array.from(ownContent.querySelectorAll('p'), paragraph => paragraph.textContent.trim()).filter(Boolean);
-  return {id: section.id, title, snippets, text: [title, ownContent.textContent, section.dataset.keywords].join(' ')};
+  const intents = (section.dataset.searchIntents || '').split('|');
+  const summary = section.dataset.searchSummary;
+  const text = [title, ownContent.textContent, section.dataset.keywords, ...intents].join(' ');
+  return {id: section.id, title, snippets, text, intents, summary};
 });
 
 query.addEventListener('input', () => {
@@ -461,7 +542,8 @@ query.addEventListener('input', () => {
 
   const words = searchTerms(term);
   const matches = words.length ? pages.filter(page => matchesWords(page.text, words)) : [];
-  matches.sort((a, b) => Number(matchesWords(b.title, words)) - Number(matchesWords(a.title, words)));
+  const score = page => page.intents.includes(term) ? 2 : Number(matchesWords(page.title, words));
+  matches.sort((a, b) => score(b) - score(a));
   searchStatus.textContent = matches.length ? `Найдено разделов: ${matches.length}` : 'По этому запросу ничего не найдено.';
 
   for (const match of matches) {
@@ -469,7 +551,7 @@ query.addEventListener('input', () => {
     const link = document.createElement('a');
     link.href = hrefFor(match.id, true);
     link.textContent = match.title;
-    const excerpt = match.snippets.find(snippet => matchesWords(snippet, words)) || match.snippets[0];
+    const excerpt = match.summary || match.snippets.find(snippet => matchesWords(snippet, words)) || match.snippets[0];
     if (excerpt) {
       const description = document.createElement('span');
       description.className = 'search-excerpt';
@@ -495,7 +577,14 @@ results.addEventListener('click', event => {
 });
 
 const entryPhoto = document.querySelector('#entry-photo');
-document.querySelector('#show-entry-photo').addEventListener('click', () => entryPhoto.showModal());
+for (const trigger of document.querySelectorAll('[data-entry-photo]')) {
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.addEventListener('click', event => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    entryPhoto.showModal();
+  });
+}
 
 const formDocument = document.querySelector('#form-document');
 for (const link of document.querySelectorAll('[data-form-document]')) {
@@ -517,7 +606,6 @@ document.querySelector('.survey').addEventListener('submit', event => {
   event.currentTarget.querySelector('.survey-status').textContent = 'Оценки заполнены. Ответы не отправлены.';
 });
 
-const callbackForm = document.querySelector('.callback-form');
 const callbackPhone = callbackForm.querySelector('#callback-phone');
 callbackPhone.addEventListener('input', () => callbackPhone.setCustomValidity(''));
 
