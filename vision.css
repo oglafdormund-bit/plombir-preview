@@ -45,10 +45,10 @@
 [data-vision] .header-tools .call-button span { display: none; }
 [data-vision] .main-nav { flex-wrap: wrap; }
 [data-vision] .main-nav a { white-space: normal; font-size: 1rem; }
-[data-vision] :is(.doctor-card, .resource-list a, .service, .guide-entry, .price-table, .vision-panel select) {
+[data-vision] :is(.doctor-card, .resource-list a, .service, .price-table, .vision-panel select) {
   border: 1px solid currentColor;
 }
-[data-vision] :is(.service, .resource-list a, .guide-entry) { padding: 16px; }
+[data-vision] :is(.service, .resource-list a) { padding: 16px; }
 [data-vision] .site-footer {
   background: var(--milk);
   color: var(--graphite);
