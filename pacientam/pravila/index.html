@@ -8,11 +8,11 @@
   <title>Пломбир — стоматологическая мастерская</title>
   <script src="vision.js?v=dbc1d953bb54"></script>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=7565073a4387">
-  <link rel="stylesheet" href="screens.css?v=d722bb00af9f">
+  <link rel="stylesheet" href="style.css?v=3f40fd94e865">
+  <link rel="stylesheet" href="screens.css?v=e170593600c2">
   <link rel="stylesheet" href="buttons.css?v=e5bd3f95e1dc">
   <link rel="stylesheet" href="vision.css?v=072597b25025">
-  <script src="prototype.js?v=8a4abe3e30d2" defer></script>
+  <script src="prototype.js?v=e4ad4ddcb866" defer></script>
 </head>
 <body id="home">
   <svg class="action-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,6 +22,17 @@
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <section class="cookie-banner" aria-labelledby="cookie-banner-title" hidden>
+    <div class="cookie-banner-copy">
+      <h2 id="cookie-banner-title">Cookies на сайте</h2>
+      <p>Сайт сохраняет выбранные настройки в этом браузере. Вы можете разрешить дополнительные cookies или оставить только необходимые.</p>
+    </div>
+    <div class="actions">
+      <button class="button secondary" type="button" data-cookie-choice="all">Принять все</button>
+      <button class="button secondary" type="button" data-cookie-choice="essential">Только необходимые</button>
+      <a class="text-action" href="#cookies">Настроить</a>
+    </div>
+  </section>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="#home">
@@ -48,6 +59,7 @@
             <li><a href="#patient-rights">Права пациента и меддокументы</a></li>
             <li><a href="#feedback">Обращения, отзывы и анкета</a></li>
             <li><a href="#guarantees">ОМС и справочная информация</a></li>
+            <li><a href="#site-data">Сайт и данные</a></li>
           </ul>
         </div>
         <div class="nav-group">
@@ -605,7 +617,7 @@
 
     <section class="wrap section info-page hub-page" id="patients" data-route="pacientam/" aria-labelledby="patients-title" data-search data-page-only>
       <header class="section-head"><h2 id="patients-title">Пациентам</h2></header>
-      <nav class="topic-list" aria-label="Разделы"><a href="#first-visit"><strong>Подготовиться к приёму</strong><span>Что взять с собой и как пройдёт осмотр.</span></a><a href="#reschedule"><strong>Перенести или отменить запись</strong><span>Связаться с администратором.</span></a><a href="#paid-services"><strong>Узнать условия оплаты</strong><span>Условия оплаты, распорядок, договор и приложения.</span></a><a href="#patient-rights"><strong>Получить выписку или копии</strong><span>Как получить выписку, копию документа или справку.</span></a><a href="#feedback"><strong>Обратиться в клинику</strong><span>Как обратиться в клинику или оценить условия приёма.</span></a><a href="#guarantees"><strong>Узнать об ОМС</strong><span>Госгарантии, стандарты, рекомендации и перечни лекарств.</span></a></nav>
+      <nav class="topic-list" aria-label="Разделы"><a href="#first-visit"><strong>Подготовиться к приёму</strong><span>Что взять с собой и как пройдёт осмотр.</span></a><a href="#reschedule"><strong>Перенести или отменить запись</strong><span>Связаться с администратором.</span></a><a href="#paid-services"><strong>Узнать условия оплаты</strong><span>Условия оплаты, распорядок, договор и приложения.</span></a><a href="#patient-rights"><strong>Получить выписку или копии</strong><span>Как получить выписку, копию документа или справку.</span></a><a href="#feedback"><strong>Обратиться в клинику</strong><span>Как обратиться в клинику или оценить условия приёма.</span></a><a href="#guarantees"><strong>Узнать об ОМС</strong><span>Госгарантии, стандарты, рекомендации и перечни лекарств.</span></a><a href="#site-data"><strong>Сайт и данные</strong><span>Персональные данные, документы и настройки cookies.</span></a></nav>
     </section>
     <section class="wrap section info-page editorial-page" id="first-visit" data-route="pacientam/pervyy-priem/" aria-labelledby="first-visit-title" data-search data-page-only>
       <header class="section-head"><h2 id="first-visit-title">Запись и первый приём</h2></header>
@@ -744,17 +756,60 @@
         <div class="info-content">
           <section class="info-block" id="appeals" data-search><h3>Решить вопрос с клиникой</h3><p data-demo>* Обращение можно оставить у администратора. Укажите, как с вами связаться. Для обсуждения вопроса с руководителем попросите записать на личный приём.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a><a class="button secondary" href="mailto:Luxstomatologia@mail.ru">Написать в клинику</a><a href="#supervision" class="button secondary">Контролирующие органы</a></div></section>
           <section class="info-block" id="reviews" data-search><h3>Оставить публичный отзыв</h3><p>Отзыв будет виден пользователям сервиса, который вы выберете.</p><div class="actions"><a class="button secondary" href="https://2gis.ru/krasnoyarsk/firm/70000001038374368/tab/reviews">Отзывы в 2ГИС</a><a class="button secondary" href="https://yandex.ru/maps/org/plombir/69698204633/reviews/">Отзывы в Яндексе</a></div></section>
-          <section class="info-block" id="quality-survey" data-search><h3 id="survey-title">Оценить удобство записи</h3><form class="survey" aria-labelledby="survey-title">
-                  <label for="rating">Насколько удобно было записаться на приём?</label>
-                  <select id="rating" required>
-                    <option value="">Выберите ответ</option>
-                    <option>Удобно</option>
-                    <option>Были сложности</option>
-                    <option>Пока не записывался</option>
-                  </select>
-                  <button class="button secondary" type="submit">Отправить ответ</button>
-                  <p class="survey-status" role="status"></p>
-                </form></section>
+          <section class="info-block" id="quality-survey" data-search>
+            <h3 id="survey-title">Анкета качества обслуживания</h3>
+            <p id="survey-scale-note">Оцените условия визита. 1 — плохо, 5 — отлично.</p>
+            <form class="survey" aria-labelledby="survey-title" aria-describedby="survey-scale-note">
+              <fieldset class="survey-item">
+                <legend>Удобство записи</legend>
+                <div class="survey-scale">
+                  <label><input class="sr-only" type="radio" name="survey-booking" value="1" required><span>1</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-booking" value="2" required><span>2</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-booking" value="3" required><span>3</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-booking" value="4" required><span>4</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-booking" value="5" required><span>5</span></label>
+                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-booking" value="skip" required><span>Не могу оценить</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="survey-item">
+                <legend>Время ожидания приёма</legend>
+                <div class="survey-scale">
+                  <label><input class="sr-only" type="radio" name="survey-waiting" value="1" required><span>1</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-waiting" value="2" required><span>2</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-waiting" value="3" required><span>3</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-waiting" value="4" required><span>4</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-waiting" value="5" required><span>5</span></label>
+                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-waiting" value="skip" required><span>Не могу оценить</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="survey-item">
+                <legend>Общение с сотрудниками</legend>
+                <div class="survey-scale">
+                  <label><input class="sr-only" type="radio" name="survey-staff" value="1" required><span>1</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-staff" value="2" required><span>2</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-staff" value="3" required><span>3</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-staff" value="4" required><span>4</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-staff" value="5" required><span>5</span></label>
+                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-staff" value="skip" required><span>Не могу оценить</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="survey-item">
+                <legend>Комфорт в мастерской</legend>
+                <div class="survey-scale">
+                  <label><input class="sr-only" type="radio" name="survey-comfort" value="1" required><span>1</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-comfort" value="2" required><span>2</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-comfort" value="3" required><span>3</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-comfort" value="4" required><span>4</span></label>
+                  <label><input class="sr-only" type="radio" name="survey-comfort" value="5" required><span>5</span></label>
+                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-comfort" value="skip" required><span>Не могу оценить</span></label>
+                </div>
+              </fieldset>
+              <div class="survey-actions">
+                <button class="button primary" type="submit">Отправить оценки</button>
+                <p class="survey-status" role="status"></p>
+              </div>
+            </form>
+          </section>
         </div>
       </div>
     </section>
@@ -803,7 +858,6 @@
               <source media="(max-width: 680px)" srcset="assets/route-map-mobile.webp" width="850" height="650">
               <img src="assets/route-map-wide.webp" width="3680" height="1180" alt="" loading="lazy">
             </picture>
-            <div class="visit-map-tiles" aria-hidden="true"></div>
             <span class="visit-map-marker" aria-hidden="true">Пломбир</span>
             <span class="button secondary visit-map-open" aria-hidden="true">Открыть в Яндекс Картах</span>
           </a>
@@ -820,9 +874,9 @@
           </div>
         </div>
         <div class="booking-copy" data-contacts-booking hidden>
-          <h2 id="contact-booking-title">Связаться для записи</h2>
-          <p>По телефону администратор поможет выбрать врача, согласовать время или перенести визит.</p>
-          <div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить для записи</a><a class="button secondary" href="#first-visit">Как подготовиться</a></div>
+          <h2 id="contact-booking-title">Обратный звонок</h2>
+          <p>Оставьте номер, чтобы администратор связался с вами и помог выбрать время приёма или перенести визит.</p>
+          <a class="text-action" href="#first-visit">Как подготовиться к приёму</a>
         </div>
         <form class="callback-form" aria-labelledby="callback-title">
           <h3 id="callback-title">Обратный звонок</h3>
@@ -855,7 +909,7 @@
       <header class="section-head"><h2 id="sitemap-title">Карта сайта</h2></header>
       <div class="actions sitemap-quick"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#prices">Посмотреть цены</a><a class="button secondary" href="#contact-entry">Найти вход</a></div>
       <nav class="sitemap-links" aria-label="Все разделы сайта">
-<div><h3>Лечение</h3><ul><li><a href="#service-catalog">Услуги</a></li><li><a href="#service-diagnostika">Диагностика</a></li><li><a href="#service-terapiya">Терапия и лечение</a></li><li><a href="#service-gigiena">Профессиональная гигиена</a></li><li><a href="#service-ortopediya">Ортопедия и протезирование</a></li><li><a href="#service-hirurgiya">Хирургия</a></li><li><a href="#service-implantaciya">Имплантация</a></li><li><a href="#prices">Прайс</a></li><li><a href="#doctors">Врачи</a></li></ul></div><div><h3>Пациентам</h3><ul><li><a href="#patients">Все материалы</a></li><li><a href="#first-visit">Запись и первый приём</a></li><li><a href="#paid-services">Правила и договоры</a></li><li><a href="#patient-rights">Права пациента и меддокументы</a></li><li><a href="#feedback">Обращения, отзывы и анкета</a></li><li><a href="#guarantees">ОМС и справочная информация</a></li></ul></div><div><h3>Мастерская</h3><ul><li><a href="#about">О клинике</a></li><li><a href="#clinic-identity">Реквизиты и лицензия</a></li><li><a href="#documents">Сведения о клинике</a></li><li><a href="#contacts">Контакты</a></li><li><a href="#supervision">Контролирующие органы</a></li></ul></div><div><h3>Сайт и данные</h3><ul><li><a href="#privacy">Персональные данные</a></li><li><a href="#callback-consent">Согласие для обратного звонка</a></li><li><a href="#cookies">Cookies и настройки</a></li></ul></div>
+<div><h3>Лечение</h3><ul><li><a href="#service-catalog">Услуги</a></li><li><a href="#service-diagnostika">Диагностика</a></li><li><a href="#service-terapiya">Терапия и лечение</a></li><li><a href="#service-gigiena">Профессиональная гигиена</a></li><li><a href="#service-ortopediya">Ортопедия и протезирование</a></li><li><a href="#service-hirurgiya">Хирургия</a></li><li><a href="#service-implantaciya">Имплантация</a></li><li><a href="#prices">Прайс</a></li><li><a href="#doctors">Врачи</a></li></ul></div><div><h3>Пациентам</h3><ul><li><a href="#patients">Все материалы</a></li><li><a href="#first-visit">Запись и первый приём</a></li><li><a href="#paid-services">Правила и договоры</a></li><li><a href="#patient-rights">Права пациента и меддокументы</a></li><li><a href="#feedback">Обращения, отзывы и анкета</a></li><li><a href="#guarantees">ОМС и справочная информация</a></li><li><a href="#site-data">Сайт и данные</a></li></ul></div><div><h3>Мастерская</h3><ul><li><a href="#about">О клинике</a></li><li><a href="#clinic-identity">Реквизиты и лицензия</a></li><li><a href="#documents">Сведения о клинике</a></li><li><a href="#contacts">Контакты</a></li><li><a href="#supervision">Контролирующие органы</a></li></ul></div>
       </nav>
     </section>
 
@@ -871,6 +925,7 @@
               <dt>Электронная почта</dt><dd><a href="mailto:Luxstomatologia@mail.ru">Luxstomatologia@mail.ru</a></dd>
             </dl>
             <a class="contact-site-issue" href="mailto:Luxstomatologia@mail.ru?subject=Проблема%20с%20сайтом">Сообщить о проблеме с сайтом</a>
+            <a class="contact-governance" id="contact-help" href="#governance">Личный приём руководителя</a>
           </div>
           <div id="contact-route" class="contact-route"></div>
         </div>
@@ -883,43 +938,66 @@
           </section>
           <figure class="contact-photo"><img src="assets/exterior.webp" alt="Вывеска мастерской «Пломбир» на фасаде" loading="lazy"><figcaption><button class="button secondary" type="button" id="show-entry-photo" aria-haspopup="dialog">Увеличить фото входа</button></figcaption></figure>
         </div>
-        <section class="contact-help" id="contact-help" data-search>
-          <h3>Личный приём руководителя</h3>
-          <p>К директору Николаю Викторовичу Свищеву можно записаться через администратора.</p><p data-demo>* Приём граждан по средам с 17:00 до 18:00, по предварительной записи.</p>
-          <div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a></div>
-        </section>
       </div>
     </section>
-<section class="wrap section detail-screen" id="privacy" data-route="privacy/" aria-labelledby="privacy-title" data-page-only data-search><header class="section-head"><h2 id="privacy-title">Персональные данные</h2></header><div class="detail-grid"><article class="detail-panel"><h3>Обратный звонок</h3><div class="actions"><a class="button secondary" href="#callback-consent">Согласие для формы</a></div></article><article class="detail-panel"><h3>Настройки браузера</h3><p>Выбранные настройки версии для слабовидящих сохраняются на устройстве. Можно отдельно разрешить загрузку изображений карты Яндекса.</p><div class="actions"><a class="button secondary" href="#cookies">Cookies и локальные данные</a></div></article></div><p>Публичные документы об обработке данных</p><ul class="document-cards">
-          <li class="document-card">
-            <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-            <div class="document-info">
-              <strong class="document-title">Политика обработки персональных данных</strong>
-              <p class="document-meta">PDF </p>
-            </div>
-          </li>
-          <li class="document-card">
-            <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-            <div class="document-info">
-              <strong class="document-title">Сведения о требованиях к защите персональных данных</strong>
-              <p class="document-meta">PDF </p>
-            </div>
-          </li>
-        </ul></section>
-<section class="wrap section detail-screen" id="callback-consent" data-route="soglasie/" aria-labelledby="callback-consent-title" data-page-only data-search><header class="section-head"><h2 id="callback-consent-title">Согласие на обратный звонок</h2></header><ul class="document-cards">
-          <li class="document-card">
-            <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-            <div class="document-info">
-              <strong class="document-title">Согласие на обработку данных для обратного звонка</strong>
-              <p class="document-meta">PDF </p>
-            </div>
-          </li>
-        </ul><div class="actions"><a class="button secondary" href="#privacy">Персональные данные</a><a class="button secondary" href="#booking">Вернуться к форме</a></div></section>
-<section class="wrap section detail-screen" id="cookies" data-route="cookies/" aria-labelledby="cookies-title" data-page-only data-search>
-      <header class="section-head"><h2 id="cookies-title">Cookies и локальные данные</h2></header>
-      <div class="detail-grid">
-        <article class="detail-panel"><h3>Карта Яндекса</h3><p>По умолчанию показывается схема проезда. Если включить слой Яндекса, браузер загрузит изображения с его серверов. Выбор сохраняется в браузере.</p><label class="settings-choice"><input type="checkbox" id="enable-map"> Загружать карту Яндекса</label><div class="actions"><a class="button secondary" href="#contact-route">Посмотреть карту в контактах</a></div></article>
-        <article class="detail-panel"><h3>Настройки чтения</h3><p>Размер текста, контраст и показ изображений сохраняются в браузере. Их можно сбросить в версии для слабовидящих или в настройках данных браузера.</p><div class="actions"><a class="button secondary" href="#privacy">Персональные данные</a></div></article>
+    <section class="wrap section info-page" id="site-data" data-route="pacientam/sait-i-dannye/" aria-labelledby="site-data-title" data-search data-page-only>
+      <header class="section-head"><h2 id="site-data-title">Сайт и данные</h2></header>
+      <div class="info-layout">
+        <nav class="info-index" aria-label="На этой странице">
+          <p>На этой странице</p>
+          <a href="#privacy">Персональные данные</a>
+          <a href="#callback-consent">Согласие на обратный звонок</a>
+          <a href="#cookies">Настройки cookies</a>
+        </nav>
+        <div class="info-content">
+          <section class="info-block" id="privacy" aria-labelledby="privacy-title" data-search>
+            <h3 id="privacy-title">Персональные данные</h3>
+            <ul class="document-cards">
+              <li class="document-card">
+                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+                <div class="document-info">
+                  <strong class="document-title">Политика обработки персональных данных</strong>
+                  <p class="document-meta">PDF </p>
+                </div>
+              </li>
+              <li class="document-card">
+                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+                <div class="document-info">
+                  <strong class="document-title">Сведения о требованиях к защите персональных данных</strong>
+                  <p class="document-meta">PDF </p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="info-block" id="callback-consent" aria-labelledby="callback-consent-title" data-search>
+            <h3 id="callback-consent-title">Согласие на обратный звонок</h3>
+            <ul class="document-cards">
+              <li class="document-card">
+                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+                <div class="document-info">
+                  <strong class="document-title">Согласие на обработку данных для обратного звонка</strong>
+                  <p class="document-meta">PDF </p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="info-block" id="cookies" aria-labelledby="cookies-title" data-search>
+            <h3 id="cookies-title">Настройки cookies</h3>
+            <p>Сайт сохраняет ваш выбор и настройки чтения в локальном хранилище браузера. Изменить настройку можно в любой момент.</p>
+            <form class="cookie-settings" id="cookie-settings" aria-labelledby="cookies-title">
+              <div class="cookie-setting">
+                <div><h4>Необходимые</h4><p>Запоминают ваш выбор и настройки доступности.</p></div>
+                <span class="cookie-always">Всегда включены</span>
+              </div>
+              <label class="cookie-setting">
+                <span><strong>Дополнительные</strong><span class="cookie-description">Разрешение для необязательных функций сайта.</span></span>
+                <input type="checkbox" id="cookie-extras" aria-label="Разрешить дополнительные cookies">
+              </label>
+              <div class="actions"><button class="button primary" type="submit">Сохранить настройки</button></div>
+              <p class="cookie-status" id="cookie-status" role="status"></p>
+            </form>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -943,6 +1021,7 @@
         <a href="#first-visit">Первый приём</a>
         <a href="#paid-services">Правила и договоры</a>
         <a href="#quality-survey">Анкета качества</a>
+        <a href="#site-data">Сайт и данные</a>
       </nav>
       <nav class="footer-links" aria-label="О клинике">
         <h2>О клинике</h2>
@@ -955,11 +1034,10 @@
       <nav class="footer-links" aria-label="Сайт">
         <h2>Сайт</h2>
         <a href="#sitemap">Карта сайта</a>
-        <a href="#privacy">Обработка персональных данных</a><a href="#cookies">Cookies и настройки</a>
       </nav>
     </div>
     <div class="wrap footer-bottom">
-      <p><a href="#clinic-identity">Реквизиты организации</a> · <a href="#license">Сведения о лицензии</a></p>
+      <p><a href="#clinic-identity">Реквизиты организации</a> · <a href="#license">Сведения о лицензии</a> · <a href="#cookies">Настройки cookies</a></p>
       <p>Имеются противопоказания. Необходима консультация специалиста.</p>
     </div>
   </footer>

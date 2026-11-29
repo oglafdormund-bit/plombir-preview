@@ -60,6 +60,8 @@ if (openedPage?.id === 'contacts') {
   booking.querySelector('[data-home-booking]').hidden = true;
   booking.querySelector('[data-contacts-booking]').hidden = false;
   booking.setAttribute('aria-labelledby', 'contact-booking-title');
+  booking.querySelector('.callback-form').setAttribute('aria-labelledby', 'contact-booking-title');
+  booking.querySelector('#callback-title').hidden = true;
   openedPage.append(booking);
   if (requestedPage === 'visit') {
     location.replace(hrefFor(location.hash === '#booking' ? 'booking' : 'contact-entry', true));
@@ -310,70 +312,56 @@ if (openedPage?.id === 'prices') {
   window.addEventListener('hashchange', priceFromAnchor);
 }
 
-const mapChoice = document.querySelector('#enable-map');
-try {
-  mapChoice.checked = localStorage.getItem('plombir-yandex-map') === 'on';
-} catch { /* The local map also works with browser storage disabled. */ }
-mapChoice.addEventListener('change', () => {
+const cookieBanner = document.querySelector('.cookie-banner');
+const cookieSettings = document.querySelector('#cookie-settings');
+const cookieExtras = document.querySelector('#cookie-extras');
+const cookieStatus = document.querySelector('#cookie-status');
+const cookieKey = 'plombir-cookie-choice-v1';
+
+function applyCookieChoice(choice) {
+  cookieBanner.hidden = choice === 'all' || choice === 'essential';
+  cookieExtras.checked = choice === 'all';
+}
+
+function saveCookieChoice(choice) {
+  applyCookieChoice(choice);
   try {
-    if (mapChoice.checked) localStorage.setItem('plombir-yandex-map', 'on');
-    else localStorage.removeItem('plombir-yandex-map');
+    localStorage.setItem(cookieKey, choice);
+    return true;
   } catch {
-    mapChoice.checked = false;
+    return false;
   }
+}
+
+try {
+  applyCookieChoice(localStorage.getItem(cookieKey));
+} catch {
+  applyCookieChoice(null);
+}
+
+const bannerHeight = new ResizeObserver(() => {
+  const pixels = cookieBanner.hidden ? 0 : cookieBanner.offsetHeight + 20;
+  document.documentElement.style.setProperty('--cookie-cover', pixels + 'px');
+});
+bannerHeight.observe(cookieBanner);
+
+for (const button of cookieBanner.querySelectorAll('[data-cookie-choice]')) {
+  button.addEventListener('click', () => {
+    saveCookieChoice(button.dataset.cookieChoice);
+    if (location.hash === '#cookies') cookieSettings.querySelector('button').focus({preventScroll:true});
+    else document.querySelector('main').focus({preventScroll:true});
+  });
+}
+
+cookieSettings.addEventListener('submit', event => {
+  event.preventDefault();
+  const saved = saveCookieChoice(cookieExtras.checked ? 'all' : 'essential');
+  cookieStatus.textContent = saved ? 'Настройки сохранены.' : 'Выбор применён на этой странице.';
 });
 
-if (mapChoice.checked && (!openedPage || ['visit', 'contacts'].includes(openedPage.id))) {
-  const mapFrame = document.querySelector('.visit-map-frame');
-  const mapTiles = mapFrame.querySelector('.visit-map-tiles');
-  let requestedWidth;
-
-  async function loadMap() {
-    const compact = matchMedia('(max-width: 680px)').matches;
-    const desktop = matchMedia('(min-width: 1100px)').matches;
-    // На десктопе 450 пикселей исходника дают около 590 пикселей высоты без изменения пропорций.
-    const width = desktop
-      ? Math.round(mapFrame.clientWidth / 1.32 / 64) * 64
-      : Math.ceil(mapFrame.clientWidth / 64) * 64;
-    const request = `${width}:${compact}`;
-    if (!width || request === requestedWidth) return;
-    requestedWidth = request;
-
-    const columns = compact ? 1 : Math.ceil(width / 650);
-    const tileWidth = Math.min(650, Math.ceil(width / columns));
-    const height = compact ? Math.round(tileWidth * .76) : 450;
-    const focus = compact ? .5 : .64;
-    const degreesPerPixel = 360 / (256 * 2 ** 17);
-    const images = Array.from({length: columns}, (_, column) => {
-      const center = 92.918204 + (column + .5 - focus * columns) * tileWidth * degreesPerPixel;
-      const src = new URL('https://static-maps.yandex.ru/1.x/');
-      src.search = new URLSearchParams({ ll: `${center.toFixed(7)},56.062816`, z: '17', l: 'map', size: `${tileWidth},${height}`, lang: 'ru_RU' });
-      const image = new Image(tileWidth, height);
-      image.alt = '';
-      image.src = src;
-      return image;
-    });
-
-    try {
-      await Promise.all(images.map(image => image.decode()));
-      if (request !== requestedWidth) return;
-      mapFrame.style.setProperty('--map-ratio', `${tileWidth * columns} / ${height}`);
-      mapTiles.replaceChildren(...images);
-      mapFrame.dataset.mapProvider = 'yandex';
-    } catch {
-      if (request === requestedWidth) delete mapFrame.dataset.mapProvider;
-    }
-  }
-
-  // shortcut: legacy static images are available for the prototype. Use an approved Yandex export on launch.
-  const lazyMap = new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    loadMap();
-    window.addEventListener('resize', loadMap);
-  }, { rootMargin: '240px' });
-  lazyMap.observe(mapFrame);
-}
+window.addEventListener('storage', event => {
+  if (event.key === cookieKey || event.key === null) applyCookieChoice(event.newValue);
+});
 
 menuToggle.addEventListener('click', () => {
   const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
@@ -516,7 +504,7 @@ for (const link of document.querySelectorAll('[data-form-document]')) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const source = document.getElementById(link.dataset.formDocument);
-    const title = source.querySelector('.section-head :is(h1,h2)');
+    const title = source.querySelector('h3');
     formDocument.querySelector('#form-document-title').textContent = title.textContent;
     formDocument.querySelector('#form-document-content').replaceChildren(source.querySelector('.document-cards').cloneNode(true));
     formDocument.showModal();
@@ -526,7 +514,7 @@ for (const link of document.querySelectorAll('[data-form-document]')) {
 // shortcut: анкета проверяет интерфейс локально, при запуске нужен согласованный канал приёма ответов.
 document.querySelector('.survey').addEventListener('submit', event => {
   event.preventDefault();
-  event.currentTarget.querySelector('.survey-status').textContent = 'Ответ не отправлен.';
+  event.currentTarget.querySelector('.survey-status').textContent = 'Оценки заполнены. Ответы не отправлены.';
 });
 
 const callbackForm = document.querySelector('.callback-form');

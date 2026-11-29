@@ -112,9 +112,6 @@ p { margin: 0 0 .8rem; }
 .split { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(20px, 5vw, 72px); }
 .split h2 + p { margin: 12px 0 0; }
 address { font-style: normal; margin-bottom: 10px; }
-.survey { display: grid; justify-items: start; gap: 9px; margin-top: 12px; }
-.survey-status { margin: 0; }
-.survey-status:empty { display: none; }
 input, select {
   width: 100%;
   padding: 9px 13px;
@@ -124,7 +121,6 @@ input, select {
   border: 1px solid currentColor;
   border-radius: 8px;
 }
-.survey select { max-width: 340px; }
 
 .footer-inner {
   display: grid;
