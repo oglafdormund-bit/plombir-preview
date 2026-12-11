@@ -47,13 +47,7 @@ if (openedPage) {
 
 if (openedPage?.id === 'contacts') {
   document.querySelector('#contact-route').append(document.querySelector('.visit-map-frame'));
-  const booking = document.querySelector('#booking');
-  booking.querySelector('[data-home-booking]').hidden = true;
-  booking.querySelector('[data-contacts-booking]').hidden = false;
-  booking.setAttribute('aria-labelledby', 'contact-booking-title');
-  booking.querySelector('.callback-form').setAttribute('aria-labelledby', 'contact-booking-title');
-  booking.querySelector('#callback-title').hidden = true;
-  openedPage.append(booking);
+  openedPage.append(document.querySelector('#booking'));
   if (requestedPage === 'visit') {
     location.replace(hrefFor(location.hash === '#booking' ? 'booking' : 'contact-entry', true));
   }
@@ -129,6 +123,7 @@ for (const service of document.querySelectorAll('.service-detail')) {
     profileLink.href = withSelection(hrefFor(profile.id, true), {service: service.id});
     for (const link of [bookingLink, profileLink]) link.setAttribute('aria-label', `${link.textContent.trim()} — ${name}`);
   }
+  if (doctors.length === 1) service.querySelector('[data-book-doctor]').hidden = true;
   doctorsByDirection.set(directionFor(service), doctors);
 }
 
@@ -156,7 +151,7 @@ const selection = document.querySelector('.booking-selection');
 const booking = document.querySelector('#booking');
 const bookingDialog = document.querySelector('#booking-dialog');
 const callbackForm = document.querySelector('.callback-form');
-if (published && openedPage?.id !== 'contacts') callbackForm.setAttribute('aria-labelledby', 'booking-title');
+const callbackNote = callbackForm.querySelector('#callback-note');
 
 function renderBooking(params) {
   const {service, doctor} = bookingChoice(params);
@@ -181,7 +176,7 @@ function setBookingLink(link, data) {
   home.hash = 'booking';
   link.href = withSelection(openedPage ? hrefFor('booking', true) : home, data);
   link.dataset.openBooking = '';
-  if (openedPage) link.setAttribute('aria-haspopup', 'dialog');
+  link.setAttribute('aria-haspopup', 'dialog');
 }
 
 for (const link of document.querySelectorAll('main a[href$="#booking"]')) {
@@ -190,7 +185,7 @@ for (const link of document.querySelectorAll('main a[href$="#booking"]')) {
   const profile = link.dataset.bookDoctor || doctor?.querySelector('a[href*="#profile-"]')?.hash.slice(1) || doctor?.id;
   const inherited = profile && doctorsByDirection.get(directionFor(selectedService))?.includes(profile) ? selectedService : null;
   const chosenService = link.dataset.bookService || service?.id || inherited?.id;
-  if (chosenService || profile) setBookingLink(link, {service: chosenService, doctor: profile});
+  setBookingLink(link, {service: chosenService, doctor: profile});
 }
 
 function plainClick(event) {
@@ -202,27 +197,27 @@ document.addEventListener('click', event => {
   if (!link || !plainClick(event)) return;
   event.preventDefault();
   renderBooking(new URL(link.href).searchParams);
-  if (!openedPage) {
-    if (link.href !== location.href) history.pushState(null, '', link.href);
-    const destination = matchMedia('(max-width: 780px)').matches ? callbackForm : booking;
-    destination.scrollIntoView({block:'start'});
-    destination.focus({preventScroll:true});
-  } else {
-    bookingDialog.querySelector('.booking-dialog-form').append(callbackForm);
-    callbackForm.setAttribute('aria-labelledby', 'booking-dialog-title');
-    bookingDialog.showModal();
-  }
+  callbackNote.textContent = '';
+  bookingDialog.querySelector('.booking-dialog-form').append(callbackForm);
+  callbackForm.setAttribute('aria-labelledby', 'booking-dialog-title');
+  bookingDialog.showModal();
+});
+
+bookingDialog.addEventListener('close', () => {
+  booking.append(callbackForm);
+  callbackForm.setAttribute('aria-labelledby', 'booking-title');
+  callbackNote.textContent = '';
+  renderBooking(route);
 });
 
 const checklist = document.querySelector('#before-visit p').textContent;
-for (const node of document.querySelectorAll('.booking-preparation p, [data-visit-checklist]')) {
+for (const node of document.querySelectorAll('[data-visit-checklist]')) {
   node.textContent = checklist;
 }
 for (const node of document.querySelectorAll('[data-payment-methods]')) {
   node.textContent = document.querySelector('#payment-methods').textContent;
 }
 renderBooking(route);
-if (!openedPage) window.addEventListener('popstate', () => renderBooking(new URLSearchParams(location.search)));
 
 document.querySelector('[data-clinic-hours]').textContent = document.querySelector('#clinic-hours').textContent;
 document.querySelector('#appeals-supervision').append(document.querySelector('#supervision ul').cloneNode(true));
@@ -345,13 +340,10 @@ for (const rate of document.querySelectorAll('[data-catalog-rate]')) {
 }
 for (const list of document.querySelectorAll('[data-prices-from]')) {
   for (const row of document.querySelectorAll('#' + list.dataset.pricesFrom + ' [data-price-row]')) {
-    if (list.hasAttribute('data-remaining-rates') &&
-        list.closest('.catalog-card').querySelector('[data-catalog-rate]').dataset.catalogRate === row.id) continue;
     const item = document.createElement('li');
     fillRate(item, row, true);
     list.append(item);
   }
-  if (list.hasAttribute('data-remaining-rates') && !list.children.length) list.closest('details').hidden = true;
 }
 for (const row of document.querySelectorAll('#prices [data-price-row]')) {
   const unit = document.createElement('span');
@@ -505,10 +497,10 @@ const pages = Array.from(document.querySelectorAll('[data-search]'), section => 
   const headingSelector = 'h1, h2, h3, h4, summary';
   const title = (section.matches(headingSelector) ? section : section.querySelector(headingSelector)).textContent;
   const ownContent = section.cloneNode(true);
-  const inactive = published ? '.draft-only' : '.published-only';
-  ownContent.querySelectorAll(`[data-search], .catalog-card, ${inactive}`).forEach(child => child.remove());
+  ownContent.querySelectorAll('[data-search], .catalog-card, .catalog-index, .sitemap-links, .section-back, .draft-only')
+    .forEach(child => child.remove());
   const snippets = Array.from(ownContent.querySelectorAll('p'), paragraph => paragraph.textContent.trim()).filter(Boolean);
-  const intents = (section.dataset.searchIntents || '').split('|');
+  const intents = (section.dataset.searchIntents || '').split('|').map(normalize);
   const summary = section.dataset.searchSummary;
   const text = [title, ownContent.textContent, section.dataset.keywords, ...intents].join(' ');
   return {id: section.id, title, snippets, text, intents, summary};
@@ -562,18 +554,6 @@ results.addEventListener('click', event => {
   if (link) search.close();
 });
 
-const entryPhoto = document.querySelector('#entry-photo');
-entryPhoto.append(document.querySelector('.contact-photo img').cloneNode(true), document.querySelector('#entry-landmark').cloneNode(true));
-entryPhoto.lastElementChild.removeAttribute('id');
-for (const trigger of document.querySelectorAll('[data-entry-photo]')) {
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.addEventListener('click', event => {
-    if (!plainClick(event)) return;
-    event.preventDefault();
-    entryPhoto.showModal();
-  });
-}
-
 const formDocument = document.querySelector('#form-document');
 for (const link of document.querySelectorAll('[data-form-document]')) {
   link.setAttribute('aria-haspopup', 'dialog');
@@ -595,7 +575,10 @@ document.querySelector('.survey').addEventListener('submit', event => {
 });
 
 const callbackPhone = callbackForm.querySelector('#callback-phone');
-callbackPhone.addEventListener('input', () => callbackPhone.setCustomValidity(''));
+callbackPhone.addEventListener('input', () => {
+  callbackPhone.setCustomValidity('');
+  callbackNote.textContent = '';
+});
 
 // shortcut: форма проверяет поля локально. Для запуска нужен согласованный канал приёма заявок.
 callbackForm.addEventListener('submit', event => {
@@ -608,5 +591,6 @@ callbackForm.addEventListener('submit', event => {
     callbackPhone.reportValidity();
     return;
   }
-  callbackForm.querySelector('#callback-note').textContent = 'Заявка не отправлена. Для записи позвоните в мастерскую.';
+  callbackNote.textContent = 'Заявка не отправлена. Для записи позвоните по указанному номеру.';
 });
+callbackForm.querySelector('button[type="submit"]').disabled = false;
