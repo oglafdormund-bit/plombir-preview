@@ -10,22 +10,22 @@ const route = new URLSearchParams(location.search);
 const requestedPage = route.get('page') || document.documentElement.dataset.screen;
 const pageId = requestedPage === 'visit' ? 'contacts' : requestedPage;
 const openedPage = sections.find(section => section.id === pageId);
+const published = document.documentElement.hasAttribute('data-published');
 
 function hrefFor(id, separatePage = false) {
   const target = document.getElementById(id);
   const section = sections.find(item => item.contains(target));
   const home = 'index.html';
-  const clean = document.documentElement.hasAttribute('data-published');
 
   if (id === 'home') return home;
   if (id === 'booking' && (separatePage || openedPage) &&
       !['contacts', 'visit'].includes(openedPage?.id)) {
-    return (clean ? 'kontakty/' : home + '?page=contacts') + '#booking';
+    return (published ? 'kontakty/' : home + '?page=contacts') + '#booking';
   }
   if (!section) return location.pathname + location.search + '#' + id;
   if (section === openedPage && !separatePage) return location.pathname + location.search + '#' + id;
   if (separatePage || openedPage || section.hasAttribute('data-page-only') || target.closest('[data-inner-only]')) {
-    const path = clean && section.dataset.route ? section.dataset.route : home + '?page=' + section.id;
+    const path = published && section.dataset.route ? section.dataset.route : home + '?page=' + section.id;
     return path + (section === target ? '' : '#' + id);
   }
   return '#' + id;
@@ -43,15 +43,6 @@ if (openedPage) {
   heading.append(...sectionHeading.childNodes);
   sectionHeading.replaceWith(heading);
   document.title = heading.textContent + ' — Пломбир';
-  const breadcrumb = document.querySelector('.breadcrumb');
-  breadcrumb.hidden = false;
-  breadcrumb.querySelector('[aria-current]').textContent = heading.textContent;
-  if (openedPage.classList.contains('service-detail')) {
-    const catalog = document.createElement('a');
-    catalog.href = hrefFor('service-catalog', true);
-    catalog.textContent = 'Услуги';
-    breadcrumb.querySelector('[aria-current]').before(catalog);
-  }
 }
 
 if (openedPage?.id === 'contacts') {
@@ -165,6 +156,7 @@ const selection = document.querySelector('.booking-selection');
 const booking = document.querySelector('#booking');
 const bookingDialog = document.querySelector('#booking-dialog');
 const callbackForm = document.querySelector('.callback-form');
+if (published && openedPage?.id !== 'contacts') callbackForm.setAttribute('aria-labelledby', 'booking-title');
 
 function renderBooking(params) {
   const {service, doctor} = bookingChoice(params);
@@ -217,6 +209,7 @@ document.addEventListener('click', event => {
     destination.focus({preventScroll:true});
   } else {
     bookingDialog.querySelector('.booking-dialog-form').append(callbackForm);
+    callbackForm.setAttribute('aria-labelledby', 'booking-dialog-title');
     bookingDialog.showModal();
   }
 });
@@ -430,57 +423,6 @@ if (openedPage?.id === 'prices') {
   window.addEventListener('hashchange', priceFromAnchor);
 }
 
-const cookieBanner = document.querySelector('.cookie-banner');
-const cookieSettings = document.querySelector('#cookie-settings');
-const cookieExtras = document.querySelector('#cookie-extras');
-const cookieStatus = document.querySelector('#cookie-status');
-const cookieKey = 'plombir-cookie-choice-v1';
-
-function applyCookieChoice(choice) {
-  cookieBanner.hidden = choice === 'all' || choice === 'essential';
-  cookieExtras.checked = choice === 'all';
-}
-
-function saveCookieChoice(choice) {
-  applyCookieChoice(choice);
-  try {
-    localStorage.setItem(cookieKey, choice);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-try {
-  applyCookieChoice(localStorage.getItem(cookieKey));
-} catch {
-  applyCookieChoice(null);
-}
-
-const bannerHeight = new ResizeObserver(() => {
-  const pixels = cookieBanner.hidden ? 0 : cookieBanner.offsetHeight + 20;
-  document.documentElement.style.setProperty('--cookie-cover', pixels + 'px');
-});
-bannerHeight.observe(cookieBanner);
-
-for (const button of cookieBanner.querySelectorAll('[data-cookie-choice]')) {
-  button.addEventListener('click', () => {
-    saveCookieChoice(button.dataset.cookieChoice);
-    if (location.hash === '#cookies') cookieSettings.querySelector('button').focus({preventScroll:true});
-    else document.querySelector('main').focus({preventScroll:true});
-  });
-}
-
-cookieSettings.addEventListener('submit', event => {
-  event.preventDefault();
-  const saved = saveCookieChoice(cookieExtras.checked ? 'all' : 'essential');
-  cookieStatus.textContent = saved ? 'Настройки сохранены.' : 'Выбор применён на этой странице.';
-});
-
-window.addEventListener('storage', event => {
-  if (event.key === cookieKey || event.key === null) applyCookieChoice(event.newValue);
-});
-
 menuToggle.addEventListener('click', () => {
   const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
   menuToggle.setAttribute('aria-expanded', String(!isOpen));
@@ -563,7 +505,8 @@ const pages = Array.from(document.querySelectorAll('[data-search]'), section => 
   const headingSelector = 'h1, h2, h3, h4, summary';
   const title = (section.matches(headingSelector) ? section : section.querySelector(headingSelector)).textContent;
   const ownContent = section.cloneNode(true);
-  ownContent.querySelectorAll('[data-search], .catalog-card').forEach(child => child.remove());
+  const inactive = published ? '.draft-only' : '.published-only';
+  ownContent.querySelectorAll(`[data-search], .catalog-card, ${inactive}`).forEach(child => child.remove());
   const snippets = Array.from(ownContent.querySelectorAll('p'), paragraph => paragraph.textContent.trim()).filter(Boolean);
   const intents = (section.dataset.searchIntents || '').split('|');
   const summary = section.dataset.searchSummary;

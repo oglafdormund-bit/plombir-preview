@@ -8,11 +8,12 @@
   <title>Диагностика — Пломбир</title>
   <script src="vision.js?v=dbc1d953bb54"></script>
   <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/Raleway-Medium.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=3f40fd94e865">
-  <link rel="stylesheet" href="screens.css?v=fc19f98b2d92">
+  <link rel="stylesheet" href="screens.css?v=67e2498c6e7a">
   <link rel="stylesheet" href="buttons.css?v=e5bd3f95e1dc">
   <link rel="stylesheet" href="vision.css?v=072597b25025">
-  <script src="prototype.js?v=d5d9b12634ff" defer></script>
+  <script src="prototype.js?v=53d09a014180" defer></script>
 </head>
 <body id="home">
   <svg class="action-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,27 +23,16 @@
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
-  <section class="cookie-banner" aria-labelledby="cookie-banner-title" hidden>
-    <div class="cookie-banner-copy">
-      <h2 id="cookie-banner-title">Cookies на сайте</h2>
-      <p>Сайт сохраняет выбранные настройки в этом браузере. Вы можете разрешить дополнительные cookies или оставить только необходимые.</p>
-    </div>
-    <div class="actions">
-      <button class="button secondary" type="button" data-cookie-choice="all">Принять все</button>
-      <button class="button secondary" type="button" data-cookie-choice="essential">Только необходимые</button>
-      <a class="text-action" href="#cookies">Настроить</a>
-    </div>
-  </section>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="#home">
         <picture data-logo="standard">
           <source media="(max-width: 1440px)" srcset="assets/brand-compact.png">
-          <img src="assets/brand-horizontal.png" alt="Пломбир — стоматологическая мастерская">
+          <img src="assets/brand-horizontal.png" width="2159" height="446" alt="Пломбир — стоматологическая мастерская">
         </picture>
         <picture data-logo="dark-mode">
           <source media="(max-width: 1440px)" srcset="assets/brand-compact-light.png">
-          <img src="assets/brand-horizontal-light.png" alt="Пломбир — стоматологическая мастерская">
+          <img src="assets/brand-horizontal-light.png" width="2159" height="446" alt="Пломбир — стоматологическая мастерская">
         </picture>
       </a>
       <button class="menu-toggle button secondary" type="button" aria-label="Меню" aria-controls="main-nav" aria-expanded="false"><svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Меню</span></button>
@@ -62,14 +52,7 @@
             <li><a href="#site-data">Сайт и данные</a></li>
           </ul>
         </div>
-        <div class="nav-group">
-          <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="nav-about">О клинике<span aria-hidden="true"></span></button>
-          <ul class="nav-panel" id="nav-about" hidden>
-            <li><a href="#about">О клинике</a></li>
-            <li><a href="#clinic-identity">Реквизиты и лицензия</a></li>
-            <li><a href="#documents">Сведения о клинике</a></li>
-          </ul>
-        </div>
+        <a data-page-link href="#about">О клинике</a>
         <a data-page-link href="#contacts">Контакты</a>
       </nav>
       <div class="header-tools">
@@ -122,19 +105,16 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <nav class="wrap breadcrumb" aria-label="Хлебные крошки" hidden>
-      <a href="#home">Главная</a><span aria-current="page"></span>
-    </nav>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="hero-description">Стоматологическая мастерская в Красноярске</p>
-          <h1 id="hero-title">«Трудимся на совесть, делая здоровье зубов нормой»</h1>
+          <h1 id="hero-title">Стоматологическая мастерская «Пломбир»</h1>
+          <p class="hero-quote">«Трудимся на совесть, делая здоровье зубов нормой»</p>
           <div class="hero-actions">
             <a class="button primary" href="#booking" data-book-service="consultation">Записаться на консультацию</a>
           </div>
           <nav class="hero-links" aria-label="Быстрые ссылки">
-            <a href="#visit">Ул. Урванцева, 21</a>
+            <a href="#visit">Красноярск, ул. Урванцева, 21</a>
             <a class="hero-mobile-link" href="#prices">Цены</a>
             <a class="hero-mobile-link" href="#doctors" data-page-link>Врачи</a>
           </nav>
@@ -241,11 +221,11 @@
         <a href="#profile-svishchev"><strong>Николай Свищев</strong><span>Ортопед · коронки и протезирование</span></a>
         <a href="#profile-nassonova"><strong>Ольга Нассонова</strong><span>Терапевт · лечение зубов</span></a>
       </nav>
-      <div class="team-profiles" data-inner-only><article class="team-profile" id="profile-svishchev" data-search><div class="profile-layout"><img class="profile-portrait" src="assets/portrait.webp" alt=""><div><h3>Николай Викторович Свищев</h3><p class="profile-role">Врач-стоматолог-ортопед</p><p data-demo>* Стаж 16 лет</p><p data-demo>* Коронки, временные конструкции и ортопедический этап восстановления на имплантах.</p><dl class="record profile-schedule"><dt>График работы</dt><dd data-demo>* Понедельник, среда, пятница</dd><dt>Часы приёма</dt><dd data-demo>* 10:00–17:00</dd></dl><div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#service-ortopediya">Услуги по направлению</a></div></div></div>
+      <div class="team-profiles" data-inner-only><article class="team-profile" id="profile-svishchev" data-search><div class="profile-layout"><img class="profile-portrait" src="assets/portrait.webp" width="881" height="1400" alt=""><div><h3>Николай Викторович Свищев</h3><p class="profile-role">Врач-стоматолог-ортопед</p><p data-demo>* Стаж 16 лет</p><p data-demo>* Коронки, временные конструкции и ортопедический этап восстановления на имплантах.</p><dl class="record profile-schedule"><dt>График работы</dt><dd data-demo>* Понедельник, среда, пятница</dd><dt>Часы приёма</dt><dd data-demo>* 10:00–17:00</dd></dl><div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#service-ortopediya">Услуги по направлению</a></div></div></div>
       <div class="doctor-facts">
         <section><h4>Образование и квалификация</h4><dl class="record"><dt>Уровень образования</dt><dd data-demo>* Высшее, специалитет</dd><dt>Учебное заведение</dt><dd>—</dd><dt>Год выдачи диплома</dt><dd data-demo>* 2010</dd><dt>Специальность по диплому</dt><dd data-demo>* Стоматология</dd><dt>Квалификация</dt><dd data-demo>* Врач-стоматолог</dd></dl></section>
         <section><h4>Аккредитация или сертификат</h4><dl class="record"><dt>Специальность по занимаемой должности</dt><dd data-demo>* Стоматология ортопедическая</dd><dt>Срок действия</dt><dd data-demo>* до 31 мая 2028 года</dd></dl></section>
-      </div></article><article class="team-profile" id="profile-nassonova" data-search><div class="profile-layout"><img class="profile-portrait" src="assets/clinician.webp" alt=""><div><h3>Ольга Борисовна Нассонова</h3><p class="profile-role">Врач-стоматолог-терапевт</p><p data-demo>* Стаж 12 лет</p><p data-demo>* Осмотр, лечение кариеса, замена пломб и восстановление повреждённых зубов.</p><dl class="record profile-schedule"><dt>График работы</dt><dd data-demo>* Вторник, четверг, суббота</dd><dt>Часы приёма</dt><dd data-demo>* 11:00–18:00, в субботу до 16:00</dd></dl><div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#service-terapiya">Услуги по направлению</a></div></div></div>
+      </div></article><article class="team-profile" id="profile-nassonova" data-search><div class="profile-layout"><img class="profile-portrait" src="assets/clinician.webp" width="1025" height="1820" alt=""><div><h3>Ольга Борисовна Нассонова</h3><p class="profile-role">Врач-стоматолог-терапевт</p><p data-demo>* Стаж 12 лет</p><p data-demo>* Осмотр, лечение кариеса, замена пломб и восстановление повреждённых зубов.</p><dl class="record profile-schedule"><dt>График работы</dt><dd data-demo>* Вторник, четверг, суббота</dd><dt>Часы приёма</dt><dd data-demo>* 11:00–18:00, в субботу до 16:00</dd></dl><div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#service-terapiya">Услуги по направлению</a></div></div></div>
       <div class="doctor-facts">
         <section><h4>Образование и квалификация</h4><dl class="record"><dt>Уровень образования</dt><dd data-demo>* Высшее, специалитет</dd><dt>Учебное заведение</dt><dd>—</dd><dt>Год выдачи диплома</dt><dd data-demo>* 2014</dd><dt>Специальность по диплому</dt><dd data-demo>* Стоматология</dd><dt>Квалификация</dt><dd data-demo>* Врач-стоматолог</dd></dl></section>
         <section><h4>Аккредитация или сертификат</h4><dl class="record"><dt>Специальность по занимаемой должности</dt><dd data-demo>* Стоматология терапевтическая</dd><dt>Срок действия</dt><dd data-demo>* до 30 сентября 2028 года</dd></dl></section>
@@ -253,7 +233,7 @@
     </section>
 
     <section class="wrap section editorial-page" id="service-catalog" data-route="uslugi/" aria-labelledby="service-catalog-title" data-search data-page-only>
-      <header class="section-head"><div><h2 id="service-catalog-title">Услуги</h2><p>Выберите направление, чтобы узнать о процедурах, ценах и врачах.</p></div></header>
+      <header class="section-head"><div><h2 id="service-catalog-title">Услуги</h2></div></header>
       <nav class="catalog-index" aria-label="Направления лечения">
         <a href="#diagnostika">Диагностика</a>
         <a href="#terapiya">Лечение зубов</a>
@@ -268,7 +248,6 @@
           <div class="catalog-copy">
             <h3><a href="#service-diagnostika">Диагностика</a></h3>
             <p data-demo>* Когда беспокоит зуб или нужен второй взгляд на план лечения.</p>
-            <p class="catalog-example" data-demo>* Врач осмотрит зубы и дёсны и объяснит, какие исследования и следующие шаги нужны.</p>
             <p class="catalog-rate" data-catalog-rate="rate-diagnostika-consult"></p>
             <div class="actions"><a class="button secondary" href="#diagnostika-process">Что входит в осмотр</a></div>
             <details class="catalog-prices">
@@ -281,9 +260,8 @@
         <article class="catalog-card" id="terapiya">
           <img class="catalog-image" src="assets/service-terapiya.webp" alt="" width="1200" height="800" loading="lazy">
           <div class="catalog-copy">
-            <h3><a href="#service-terapiya">Терапия и лечение</a></h3>
+            <h3><a href="#service-terapiya">Лечение зубов</a></h3>
             <p data-demo>* Если заметили кариес, откололась пломба или появилась чувствительность.</p>
-            <p class="catalog-example" data-demo>* Врач оценит повреждение и объяснит, можно ли восстановить зуб пломбой.</p>
             <p class="catalog-rate" data-catalog-rate="rate-terapiya-filling"></p>
             <div class="actions"><a class="button secondary" href="#terapiya-process">Как лечат кариес</a></div>
             <details class="catalog-prices">
@@ -297,8 +275,7 @@
           <img class="catalog-image" src="assets/service-gigiena.webp" alt="" width="1200" height="800" loading="lazy">
           <div class="catalog-copy">
             <h3><a href="#service-gigiena">Профессиональная гигиена</a></h3>
-            <p data-demo>* Когда нужно убрать налёт и подобрать домашний уход.</p>
-            <p class="catalog-example" data-demo>* На приёме удаляют налёт и камень, полируют зубы и обсуждают домашний уход.</p>
+            <p data-demo>* Удаление налёта и зубного камня.</p>
             <p class="catalog-rate" data-catalog-rate="rate-gigiena-full"></p>
             <div class="actions"><a class="button secondary" href="#gigiena-process">Что входит в гигиену</a></div>
             <details class="catalog-prices">
@@ -313,7 +290,6 @@
           <div class="catalog-copy">
             <h3><a href="#service-ortopediya">Ортопедия и протезирование</a></h3>
             <p data-demo>* Восстановление сильно повреждённых или отсутствующих зубов.</p>
-            <p class="catalog-example" data-demo>* Можно обсудить постоянную или временную коронку на своём зубе и коронку на импланте.</p>
             <p class="catalog-rate" data-catalog-rate="rate-ortopediya-ceramic"></p>
             <div class="actions"><a class="button secondary" href="#ortopediya-cost">Какие бывают коронки</a></div>
             <details class="catalog-prices">
@@ -327,8 +303,7 @@
           <img class="catalog-image" src="assets/service-hirurgiya.webp" alt="" width="1200" height="800" loading="lazy">
           <div class="catalog-copy">
             <h3><a href="#service-hirurgiya">Хирургия</a></h3>
-            <p data-demo>* Консультация, если рекомендовано удаление или нужна оценка хирурга.</p>
-            <p class="catalog-example" data-demo>* Если рекомендовано удаление, начните с консультации хирурга.</p>
+            <p data-demo>* Консультация хирурга и удаление зуба.</p>
             <p class="catalog-rate" data-catalog-rate="rate-hirurgiya-extraction"></p>
             <div class="actions"><a class="button secondary" href="#hirurgiya-doctor">Когда нужен хирург</a></div>
             <details class="catalog-prices">
@@ -342,8 +317,7 @@
           <img class="catalog-image" src="assets/service-implantaciya.webp" alt="" width="1200" height="800" loading="lazy">
           <div class="catalog-copy">
             <h3><a href="#service-implantaciya">Имплантация</a></h3>
-            <p data-demo>* Варианты восстановления одного или нескольких отсутствующих зубов.</p>
-            <p class="catalog-example" data-demo>* Установка импланта и восстановление зуба коронкой — два отдельных этапа.</p>
+            <p data-demo>* Установка импланта и коронки — два этапа восстановления зуба.</p>
             <p class="catalog-rate" data-catalog-rate="rate-implantaciya-implant"></p>
             <div class="actions"><a class="button secondary" href="#implantaciya-cost">Из чего состоит имплантация</a></div>
             <details class="catalog-prices">
@@ -362,73 +336,82 @@
         <div>
           <h2 id="service-diagnostika-title">Диагностика</h2>
           <p data-demo>* Когда беспокоит зуб или нужен второй взгляд на план лечения.</p>
-          <p class="service-quick-note">Осмотр и консультация <strong data-price-item="rate-diagnostika-consult"></strong></p><div class="actions"><a class="button primary" href="#booking">Записаться на осмотр</a><a class="button secondary" href="#diagnostika-cost">Стоимость</a></div>
+          <p class="service-quick-note">Осмотр и консультация <strong data-price-item="rate-diagnostika-consult"></strong></p><div class="actions"><a class="button primary" href="#booking">Записаться на осмотр</a><a class="button secondary" href="#diagnostika-cost">Стоимость</a><a class="text-action" href="#diagnostika-doctor">Кто принимает</a></div>
           <section class="service-question"><h3>Можно ли прийти со снимком из другой клиники?</h3><p data-demo>* Можно принести имеющиеся снимки и заключения. Врач скажет, подходят ли они для планирования.</p></section>
         </div>
         <img class="service-image" src="assets/service-diagnostika.webp" alt="Разбор стоматологического снимка" width="1200" height="800" loading="lazy">
       </header>
-      <nav class="direction-index service-jumps" aria-label="На этой странице">
-        <a class="text-action" href="#diagnostika-process">Как проходит приём</a> <a class="text-action" href="#diagnostika-doctor">Кто принимает</a>
-      </nav>
       <div class="service-explanation" id="diagnostika-process">
-        <div><h3>Что можно узнать на консультации</h3><p data-demo>* Врач уточняет, что беспокоит, и осматривает зубы и дёсны. Если нужен снимок или дополнительные исследования, врач объяснит зачем. После осмотра объясняет приоритеты и предлагает план.</p></div>
+        <div><h3>Что можно узнать на консультации</h3><p data-demo>* На консультации врач осматривает зубы и дёсны. Если нужны снимки или другие исследования, обсудите их до составления плана лечения.</p></div>
         <div class="service-step-list"><section><h3>Осмотр</h3><p data-demo>* Расскажите, что изменилось и есть ли предыдущие снимки или заключения.</p></section><section><h3>Решение</h3><p data-demo>* На консультации можно обсудить несколько вариантов и попросить объяснить предварительную смету.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="diagnostika-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-nassonova"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button primary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
+        <section id="diagnostika-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-nassonova"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button secondary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
         <section id="diagnostika-cost"><h3>Стоимость</h3><ul class="mini-prices" data-prices-from="price-diagnostika"></ul><div class="actions"><a class="button secondary" href="#price-diagnostika">Весь прайс по направлению</a></div></section>
       </div>
-      <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
+      <nav class="service-end" aria-label="После просмотра услуги">
+        <a class="text-action" href="#service-catalog">← Все услуги</a>
+        <div class="service-end-actions">
+          <a class="text-action" href="#first-visit">Как проходит первый приём</a>
+          <a class="button primary" href="#booking">Записаться</a>
+        </div>
+      </nav>
     </section>
 
     <section class="wrap section service-detail" id="service-terapiya" data-route="uslugi/terapiya/" aria-labelledby="service-terapiya-title" data-search data-keywords="болит зуб зубная боль пломба скол кариес" data-page-only>
       <header class="service-hero">
         <div>
-          <h2 id="service-terapiya-title">Терапия и лечение</h2>
+          <h2 id="service-terapiya-title">Лечение зубов</h2>
           <p data-demo>* Если заметили кариес, откололась пломба или появилась чувствительность.</p>
-          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#terapiya-cost">Стоимость</a></div>
-          <section class="service-question"><h3>Можно ли сразу восстановить зуб?</h3><p data-demo>* На первом визите врач осмотрит зуб, обсудит стоимость и скажет, можно ли поставить пломбу в этот же день.</p></section>
+          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#terapiya-cost">Стоимость</a><a class="text-action" href="#terapiya-doctor">Кто принимает</a></div>
+          <section class="service-question"><h3>Можно ли сразу восстановить зуб?</h3><p data-demo>* Возможность поставить пломбу в тот же день определяют на осмотре.</p></section>
         </div>
         <img class="service-image" src="assets/service-terapiya.webp" alt="Подготовка материалов для восстановления зуба" width="1200" height="800" loading="lazy">
       </header>
-      <nav class="direction-index service-jumps" aria-label="На этой странице">
-        <a class="text-action" href="#terapiya-process">Как проходит приём</a> <a class="text-action" href="#terapiya-doctor">Кто принимает</a>
-      </nav>
       <div class="service-explanation" id="terapiya-process">
-        <div><h3>Как выбирают лечение зуба</h3><p data-demo>* Врач осматривает зуб и оценивает, можно ли восстановить его пломбой. Если потребуется другой объём лечения, обсуждает последовательность визитов и обновляет план до начала работ.</p></div>
-        <div class="service-step-list"><section><h3>Кариес</h3><p data-demo>* При повреждении зуба врач объясняет, какую часть нужно восстановить и какой объём работы входит в выбранную позицию.</p></section><section><h3>Старая пломба</h3><p data-demo>* При осмотре можно проверить, нужна ли замена пломбы, и обсудить альтернативы при большом дефекте.</p></section></div>
+        <div><h3>Как выбирают лечение зуба</h3><p data-demo>* Врач осматривает зуб и оценивает, можно ли восстановить его пломбой. Если пломбы недостаточно, врач предложит другой план лечения.</p></div>
+        <div class="service-step-list"><section><h3>Кариес</h3><p data-demo>* Перед лечением уточните, что входит в стоимость пломбы.</p></section><section><h3>Старая пломба</h3><p data-demo>* При осмотре можно проверить, нужна ли замена пломбы, и обсудить альтернативы при большом дефекте.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="terapiya-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-nassonova"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button primary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
+        <section id="terapiya-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-nassonova"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button secondary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
         <section id="terapiya-cost"><h3>Стоимость</h3><ul class="mini-prices" data-prices-from="price-terapiya"></ul><div class="actions"><a class="button secondary" href="#price-terapiya">Весь прайс по направлению</a></div></section>
       </div>
-      <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
+      <nav class="service-end" aria-label="После просмотра услуги">
+        <a class="text-action" href="#service-catalog">← Все услуги</a>
+        <div class="service-end-actions">
+          <a class="text-action" href="#first-visit">Как проходит первый приём</a>
+          <a class="button primary" href="#booking">Записаться</a>
+        </div>
+      </nav>
     </section>
 
     <section class="wrap section service-detail" id="service-gigiena" data-route="uslugi/gigiena/" aria-labelledby="service-gigiena-title" data-search data-keywords="чистка налет зубной камень" data-page-only>
       <header class="service-hero">
         <div>
           <h2 id="service-gigiena-title">Профессиональная гигиена</h2>
-          <p data-demo>* Когда нужно убрать налёт и подобрать домашний уход.</p>
-          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#gigiena-cost">Стоимость</a></div>
+          <p data-demo>* Удаление налёта и зубного камня.</p>
+          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#gigiena-cost">Стоимость</a><a class="text-action" href="#gigiena-doctor">Кто принимает</a></div>
         </div>
         <img class="service-image" src="assets/service-gigiena.webp" alt="Насадки для профессиональной гигиены" width="1200" height="800" loading="lazy">
       </header>
-      <nav class="direction-index service-jumps" aria-label="На этой странице">
-        <a class="text-action" href="#gigiena-process">Как проходит приём</a> <a class="text-action" href="#gigiena-doctor">Кто принимает</a>
-      </nav>
       <div class="service-variants" id="gigiena-cost" aria-label="Варианты гигиены"><article><h3>Одна челюсть</h3><p data-demo>* Удаление налёта и камня на одном зубном ряду.</p><strong data-price-item="rate-gigiena-one"></strong></article><article><h3>Обе челюсти</h3><p data-demo>* Удаление налёта и камня на обеих челюстях и полировка.</p><strong data-price-item="rate-gigiena-full"></strong></article></div>
       <p class="service-rate-note" data-catalog-rate="rate-gigiena-care"></p>
-      <p class="rate-caption" data-demo>* Рекомендации после чистки обсуждают на приёме. Индивидуальный подбор средств ухода можно записать отдельным приёмом.</p>
+      <p class="rate-caption" data-demo>* Подбор средств домашнего ухода указан в прайсе отдельной услугой.</p>
       <div class="service-explanation" id="gigiena-process">
         <div><h3>Что входит в визит</h3><p data-demo>* Приём начинается с осмотра. Врач определяет объём чистки и обсуждает чувствительность. В конце показывает места, которым дома стоит уделить внимание, и подбирает средства ухода.</p></div>
         <div class="service-step-list"><section><h3>Уход после визита</h3><p data-demo>* Спросите врача о щётке, межзубном уходе и подходящей периодичности повторных визитов.</p></section></div>
       </div>
       <div class="service-next">
-        <section id="gigiena-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-nassonova"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button primary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
+        <section id="gigiena-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-nassonova"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button secondary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
         <section><h3>Полный прайс</h3><div class="actions"><a class="button secondary" href="#price-gigiena">Весь прайс по направлению</a></div></section>
       </div>
-            <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
+      <nav class="service-end" aria-label="После просмотра услуги">
+        <a class="text-action" href="#service-catalog">← Все услуги</a>
+        <div class="service-end-actions">
+          <a class="text-action" href="#first-visit">Как проходит первый приём</a>
+          <a class="button primary" href="#booking">Записаться</a>
+        </div>
+      </nav>
     </section>
 
     <section class="wrap section service-detail" id="service-ortopediya" data-route="uslugi/ortopediya/" aria-labelledby="service-ortopediya-title" data-search data-keywords="коронка протез мост протезирование" data-page-only>
@@ -436,41 +419,41 @@
         <div>
           <h2 id="service-ortopediya-title">Ортопедия и протезирование</h2>
           <p data-demo>* Восстановление сильно повреждённых или отсутствующих зубов.</p>
-          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#ortopediya-cost">Стоимость</a></div>
+          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#ortopediya-cost">Стоимость</a><a class="text-action" href="#ortopediya-doctor">Кто принимает</a></div>
         </div>
         <img class="service-image" src="assets/service-ortopediya.webp" alt="Керамическая коронка рядом с моделью зубного ряда" width="1200" height="800" loading="lazy">
       </header>
-      <nav class="direction-index service-jumps" aria-label="На этой странице">
-        <a class="text-action" href="#ortopediya-process">Как проходит приём</a> <a class="text-action" href="#ortopediya-doctor">Кто принимает</a>
-      </nav>
       <div class="service-variants" id="ortopediya-cost" aria-label="Варианты лечения"><article><h3>Коронка на свой зуб</h3><p data-demo>* Постоянную коронку подбирают по состоянию зуба.</p><strong data-price-item="rate-ortopediya-ceramic"></strong></article><article><h3>Временная коронка</h3><p data-demo>* Её можно обсудить на период изготовления постоянной.</p><strong data-price-item="rate-ortopediya-temporary"></strong></article><article><h3>Коронка на импланте</h3><p data-demo>* Для неё нужна опора на установленном импланте.</p><strong data-price-item="rate-implantaciya-crown"></strong></article></div>
       <p class="service-rate-note" data-catalog-rate="rate-ortopediya-consult"></p>
       <div class="service-explanation" id="ortopediya-process">
-        <div><h3>Как подбирают конструкцию</h3><p data-demo>* На консультации врач оценивает состояние зубов и обсуждает подходящие конструкции. В плане можно отдельно показать подготовку, изготовление, примерку и установку.</p></div>
+        <div><h3>Как подбирают конструкцию</h3><p data-demo>* На консультации врач подберёт вариант и составит план. В плане можно уточнить сроки изготовления, примерки и установки.</p></div>
 
       </div>
       <div class="service-next">
-        <section id="ortopediya-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-svishchev"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button primary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
+        <section id="ortopediya-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-svishchev"><p class="service-doctor-name"></p><div class="service-doctor"></div><div class="actions"><a class="button secondary" href="#booking">Записаться к врачу</a><a class="button secondary" href="#doctors" data-service-profile>Сведения о враче</a></div></div></section>
         <section><h3>Полный прайс</h3><div class="actions"><a class="button secondary" href="#price-ortopediya">Цены на протезирование</a><a class="text-action" href="#price-implantaciya">Цены на имплантацию</a></div></section>
       </div>
       <section class="service-question"><h3>Сколько раз нужно прийти?</h3><p data-demo>* Число визитов зависит от конструкции. На консультации можно попросить план визитов и узнать, на каком этапе согласуют примерку.</p></section>
-      <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
+      <nav class="service-end" aria-label="После просмотра услуги">
+        <a class="text-action" href="#service-catalog">← Все услуги</a>
+        <div class="service-end-actions">
+          <a class="text-action" href="#first-visit">Как проходит первый приём</a>
+          <a class="button primary" href="#booking">Записаться</a>
+        </div>
+      </nav>
     </section>
 
     <section class="wrap section service-detail" id="service-hirurgiya" data-route="uslugi/hirurgiya/" aria-labelledby="service-hirurgiya-title" data-search data-keywords="удалить вырвать зуб стоматолог хирург" data-page-only>
       <header class="service-hero">
         <div>
           <h2 id="service-hirurgiya-title">Хирургия</h2>
-          <p data-demo>* Консультация, если рекомендовано удаление или нужна оценка хирурга.</p>
-          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#hirurgiya-cost">Стоимость</a></div>
+          <p data-demo>* Консультация хирурга и удаление зуба.</p>
+          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#hirurgiya-cost">Стоимость</a><a class="text-action" href="#hirurgiya-doctor">Кто принимает</a></div>
         </div>
         <img class="service-image" src="assets/service-hirurgiya.webp" alt="Подготовка инструментов перед приёмом" width="1200" height="800" loading="lazy">
       </header>
-      <nav class="direction-index service-jumps" aria-label="На этой странице">
-        <a class="text-action" href="#hirurgiya-process">Как проходит приём</a> <a class="text-action" href="#hirurgiya-doctor">Уточнить, кто принимает</a>
-      </nav>
       <div class="service-explanation" id="hirurgiya-process">
-        <div><h3>Что обсуждают до процедуры</h3><p data-demo>* Врач оценивает зуб и обсуждает возможный объём вмешательства. До начала лечения можно уточнить состав цены, а после приёма получить индивидуальные рекомендации и время контроля.</p></div>
+        <div><h3>Что обсуждают до процедуры</h3><p data-demo>* Объём вмешательства определяют после осмотра. До процедуры уточните стоимость, после — получите рекомендации и узнайте, нужен ли контрольный визит.</p></div>
         <div class="service-step-list"><section><h3>Удаление</h3><p data-demo>* В прайсе стандартное и сложное удаление указаны отдельно. Объём врач оценивает на осмотре.</p></section><section><h3>Контроль</h3><p data-demo>* После процедуры врач поясняет, как связаться с клиникой и нужен ли контрольный визит.</p></section></div>
       </div>
       <div class="service-next">
@@ -478,32 +461,41 @@
         <section id="hirurgiya-cost"><h3>Стоимость</h3><ul class="mini-prices" data-prices-from="price-hirurgiya"></ul><div class="actions"><a class="button secondary" href="#price-hirurgiya">Весь прайс по направлению</a></div></section>
       </div>
       <section class="service-question"><h3>Можно ли записаться только на консультацию?</h3><p data-demo>* Скажите администратору, что хотите сначала обсудить варианты. Консультация указана в прайсе отдельно от удаления.</p><p class="service-rate-note" data-catalog-rate="rate-hirurgiya-consult"></p></section>
-      <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
+      <nav class="service-end" aria-label="После просмотра услуги">
+        <a class="text-action" href="#service-catalog">← Все услуги</a>
+        <div class="service-end-actions">
+          <a class="text-action" href="#first-visit">Как проходит первый приём</a>
+          <a class="button primary" href="#booking">Записаться</a>
+        </div>
+      </nav>
     </section>
 
     <section class="wrap section service-detail" id="service-implantaciya" data-route="uslugi/implantaciya/" aria-labelledby="service-implantaciya-title" data-search data-keywords="поставить вставить зуб имплант отсутствует зуб" data-page-only>
       <header class="service-hero">
         <div>
           <h2 id="service-implantaciya-title">Имплантация</h2>
-          <p data-demo>* Варианты восстановления одного или нескольких отсутствующих зубов.</p>
-          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#implantaciya-cost">Стоимость</a></div>
+          <p data-demo>* Установка импланта и коронки — два этапа восстановления зуба.</p>
+          <div class="actions"><a class="button primary" href="#booking">Записаться на приём</a><a class="button secondary" href="#implantaciya-cost">Стоимость</a><a class="text-action" href="#implantaciya-doctor">Кто принимает</a></div>
         </div>
         <img class="service-image" src="assets/service-implantaciya.webp" alt="Учебная модель импланта с коронкой" width="1200" height="800" loading="lazy">
       </header>
-      <nav class="direction-index service-jumps" aria-label="На этой странице">
-        <a class="text-action" href="#implantaciya-process">Как проходит приём</a> <a class="text-action" href="#implantaciya-doctor">Кто принимает</a>
-      </nav>
       <div class="service-variants" id="implantaciya-cost" aria-label="Этапы имплантации"><article><h3>Хирургический этап</h3><p data-demo>* Хирург оценивает возможность установки и устанавливает имплант.</p><strong data-price-item="rate-implantaciya-implant"></strong></article><article><h3>Ортопедический этап</h3><p data-demo>* Ортопед подбирает и фиксирует коронку. Этот этап оплачивается отдельно.</p><strong data-price-item="rate-implantaciya-crown"></strong></article></div>
       <p class="service-rate-note" data-catalog-rate="rate-implantaciya-consult"></p>
       <div class="service-explanation" id="implantaciya-process">
-        <div><h3>Из чего складывается восстановление</h3><p data-demo>* На первом приёме обсуждают план восстановления. В плане отдельно отмечают установку импланта, ортопедический этап и контроль. Состав и последовательность лечения определяет врач.</p></div>
+        <div><h3>Из чего складывается восстановление</h3><p data-demo>* На консультации уточните сроки между установкой импланта и коронки и когда нужен контроль.</p></div>
 
       </div>
       <div class="service-next">
-        <section id="implantaciya-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-svishchev"><p class="service-doctor-name"></p><div class="service-doctor"></div><p data-demo>* Для хирургического этапа администрация подберёт профильного врача.</p><div class="actions"><a class="button primary" href="#booking">Записаться к ортопеду</a><a class="button secondary" href="#doctors" data-service-profile>Сведения об ортопеде</a></div></div></section>
+        <section id="implantaciya-doctor"><h3>Кто принимает</h3><div data-service-doctor="profile-svishchev"><p class="service-doctor-name"></p><div class="service-doctor"></div><p data-demo>* Для хирургического этапа администрация подберёт профильного врача.</p><div class="actions"><a class="button secondary" href="#booking">Записаться к ортопеду</a><a class="button secondary" href="#doctors" data-service-profile>Сведения об ортопеде</a></div></div></section>
         <section><h3>Полный прайс</h3><div class="actions"><a class="button secondary" href="#price-implantaciya">Весь прайс по направлению</a></div></section>
       </div>
-      <div class="actions"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#first-visit">Как проходит первый приём</a><a class="text-action" href="#service-catalog">Все услуги</a></div>
+      <nav class="service-end" aria-label="После просмотра услуги">
+        <a class="text-action" href="#service-catalog">← Все услуги</a>
+        <div class="service-end-actions">
+          <a class="text-action" href="#first-visit">Как проходит первый приём</a>
+          <a class="button primary" href="#booking">Записаться</a>
+        </div>
+      </nav>
     </section>
 
     <section class="section wrap split" id="prices" data-route="ceny/" aria-labelledby="prices-title" data-search data-page-only>
@@ -521,7 +513,7 @@
             <tr id="rate-diagnostika-image" data-price-row><th scope="row" data-demo>* Прицельный снимок по назначению</th><td data-demo>* снимок</td><td data-demo>* 700</td></tr>
           </tbody>
           <tbody id="price-terapiya" data-direction="terapiya">
-            <tr class="price-group-title"><th colspan="3" scope="rowgroup">Терапия и лечение</th></tr>
+            <tr class="price-group-title"><th colspan="3" scope="rowgroup">Лечение зубов</th></tr>
             <tr id="rate-terapiya-filling" data-price-row><th scope="row" data-demo>* Лечение кариеса с восстановлением пломбой</th><td data-demo>* зуб</td><td data-demo>* 6 100</td></tr>
             <tr id="rate-terapiya-replacement" data-price-row><th scope="row" data-demo>* Замена пломбы</th><td data-demo>* зуб</td><td data-demo>* 5 700</td></tr>
             <tr id="rate-terapiya-chip" data-price-row><th scope="row" data-demo>* Восстановление скола композитом</th><td data-demo>* зуб</td><td data-demo>* 6 900</td></tr>
@@ -591,14 +583,10 @@
       </header>
       <div class="info-layout">
         <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#license">Медицинская лицензия</a>
-          <a href="#organization">Реквизиты</a>
+          <a href="#clinic-identity">Лицензия и реквизиты</a>
           <a href="#governance">Приём граждан</a>
           <a href="#accessibility">Доступная среда</a>
           <a href="#supervision">Контролирующие органы</a>
-          <a href="#sout">Условия труда</a>
-          <a href="#jobs">Вакансии</a>
         </nav>
         <div class="info-content">
           <figure class="info-photo">
@@ -686,232 +674,206 @@
         <article class="patient-topic patient-topic-primary"><h3>Перенести или отменить запись</h3><p>Назовите администратору своё имя, дату и время визита.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить</a><a class="text-action" href="#reschedule">О переносе визита</a></div></article>
         <article class="patient-topic patient-topic-primary"><h3>Договор и оплата</h3><p data-payment-methods data-demo></p><div class="actions"><a class="button secondary" href="#payment-documents">Образец договора</a></div></article>
         <article class="patient-topic"><h3>Получить выписку или копии</h3><p data-demo>* Подайте заявление администратору и возьмите документ, удостоверяющий личность.</p><div class="actions"><a class="button secondary" href="#medical-records">Как запросить документы</a></div></article>
-        <article class="patient-topic"><h3>Обратиться в клинику</h3><p>Оставьте обращение администратору или напишите на почту клиники.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить</a><a class="button secondary" href="mailto:Luxstomatologia@mail.ru">Написать</a><a class="text-action" href="#appeals">Порядок обращений</a></div></article>
+        <article class="patient-topic"><h3>Обратиться в клинику</h3><p>Для жалобы или вопроса по визиту позвоните или напишите администратору.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить</a><a class="button secondary" href="mailto:Luxstomatologia@mail.ru">Написать</a><a class="text-action" href="#appeals">Порядок обращений</a></div></article>
         <article class="patient-topic"><h3>Узнать об ОМС</h3><p><span data-demo>* Мастерская оказывает платные услуги.</span> За помощью по ОМС можно обратиться в клинику, которая участвует в краевой программе.</p><div class="actions"><a class="button secondary" href="#oms-programs">Госгарантии и ОМС</a></div></article>
         <article class="patient-topic"><h3>Сайт и данные</h3><p>Политика работы с персональными данными и настройки cookies.</p><div class="actions"><a class="button secondary" href="#site-data">Документы и настройки</a></div></article>
       </div>
     </section>
     <section class="wrap section info-page editorial-page" id="first-visit" data-route="pacientam/pervyy-priem/" aria-labelledby="first-visit-title" data-search data-page-only>
+      <a class="section-back text-action" href="#patients">← Пациентам</a>
       <header class="section-head"><h2 id="first-visit-title">Запись и первый приём</h2></header>
-      <div class="info-layout">
-        <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#before-visit">До визита</a>
-          <a href="#during-visit">На приёме</a>
-          <a href="#after-visit">После приёма</a>
-          <a href="#visit-preparation">Подготовка к исследованию</a>
-          <a href="#reschedule">Запись и перенос визита</a>
-        </nav>
-        <div class="info-content">
+      <div class="info-content">
+
+        <section class="info-block" id="reschedule" aria-labelledby="visit-practical-title" data-search data-search-intents="перенести запись|перенос записи|отменить запись" data-search-summary="Для переноса или отмены визита позвоните администратору: +7 (908) 212-01-34.">
+          <h3 id="visit-practical-title">Записаться или перенести визит</h3>
+          <p data-demo>* Для переноса или отмены назовите администратору дату и время записи.</p>
+          <div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a><a class="button secondary" href="#contact-entry">Как найти вход</a></div>
+        </section>
+        <div class="visit-steps">
           <section class="info-block" id="before-visit"><h3>До визита</h3><p data-demo>* Паспорт для оформления, а также имеющиеся снимки, заключения или план лечения по этому вопросу.</p></section>
           <section class="info-block" id="during-visit"><h3>На приёме</h3><p data-demo>* Врач уточнит, что беспокоит, проведёт осмотр и объяснит возможные следующие шаги.</p></section>
           <section class="info-block" id="after-visit"><h3>После приёма</h3><p data-demo>* Вы сможете забрать предварительный план лечения и смету.</p></section>
-          <section class="info-block" id="visit-preparation">
-            <h3>Подготовка к исследованию</h3>
-            <p data-demo>* Сообщите администратору название назначенного исследования. Он уточнит, есть ли правила подготовки для вашего визита.</p>
-            <ul class="document-cards">
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Памятка по подготовке к диагностическим исследованиям</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-          <section class="info-block" id="reschedule" aria-labelledby="visit-practical-title" data-search data-search-intents="перенести запись|перенос записи|отменить запись" data-search-summary="Для переноса или отмены визита позвоните администратору: +7 (908) 212-01-34.">
-            <h3 id="visit-practical-title">Записаться или перенести визит</h3>
-            <p data-demo>* Для переноса или отмены назовите администратору дату и время записи.</p>
-            <div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a><a class="button secondary" href="#contact-entry">Как найти вход</a></div>
-          </section>
         </div>
+        <section class="info-block" id="visit-preparation">
+          <h3>Подготовка к исследованию</h3>
+          <p data-demo>* Сообщите администратору название назначенного исследования. Он уточнит, есть ли правила подготовки для вашего визита.</p>
+          <ul class="document-cards">
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Памятка по подготовке к диагностическим исследованиям</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+          </ul>
+        </section>
       </div>
     </section>
     <section class="wrap section info-page editorial-page" id="paid-services" data-route="pacientam/pravila/" aria-labelledby="paid-services-title" data-search data-page-only>
+      <a class="section-back text-action" href="#patients">← Пациентам</a>
       <header class="section-head"><h2 id="paid-services-title">Правила и договоры</h2></header>
-      <div class="info-layout">
-        <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#payment-terms">Условия оплаты и приёма</a>
-          <a href="#payment-documents">Договор и документы</a>
-        </nav>
-        <div class="info-content">
-          <section class="info-block" id="payment-terms" data-search data-search-intents="оплата|способы оплаты|как оплатить" data-search-summary="Способы оплаты, льготы и сроки ожидания платного приёма.">
-            <h3>Условия оплаты и приёма</h3>
-            <dl class="record"><dt>Способы оплаты</dt><dd id="payment-methods" data-demo>* Наличные, банковская карта или СБП</dd><dt>Льготы и условия их получения</dt><dd data-demo>* Льготы не предусмотрены</dd><dt>Сроки ожидания платного приёма</dt><dd data-demo>* От одного до пяти рабочих дней</dd></dl>
-          </section>
-          <section class="info-block" id="payment-documents" data-search data-search-intents="договор|образец договора|договор на лечение" data-search-summary="Образец договора на платные медицинские услуги и приложения к нему.">
-            <h3>Договор и документы</h3>
-            <ul class="document-cards">
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Образец договора на платные медицинские услуги</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Приложения к договору</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Правила предоставления платных медицинских услуг клиники</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Правила внутреннего распорядка для пациентов</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-            </ul>
-            <div class="actions"><a class="button primary" href="#prices">Открыть прейскурант</a><a class="button secondary" href="https://zpp.rospotrebnadzor.ru/news/federal/576535">Правила платных услуг № 659</a></div>
-          </section>
-        </div>
+      <div class="info-content">
+
+        <section class="info-block" id="payment-documents" data-search data-search-intents="договор|образец договора|договор на лечение" data-search-summary="Образец договора на платные медицинские услуги и приложения к нему.">
+          <h3>Договор и документы</h3>
+          <ul class="document-cards">
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Образец договора на платные медицинские услуги</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Приложения к договору</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Правила предоставления платных медицинских услуг клиники</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Правила внутреннего распорядка для пациентов</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+          </ul>
+          <div class="actions"><a class="text-action" href="https://zpp.rospotrebnadzor.ru/news/federal/576535">Правила платных услуг № 659</a></div>
+        </section>
+        <section class="info-block" id="payment-terms" data-search data-search-intents="оплата|способы оплаты|как оплатить" data-search-summary="Способы оплаты, льготы и сроки ожидания платного приёма.">
+          <h3>Условия оплаты и приёма</h3>
+          <dl class="record"><dt>Способы оплаты</dt><dd id="payment-methods" data-demo>* Наличные, банковская карта или СБП</dd><dt>Льготы и условия их получения</dt><dd data-demo>* Льготы не предусмотрены</dd><dt>Сроки ожидания платного приёма</dt><dd data-demo>* От одного до пяти рабочих дней</dd></dl>
+          <div class="actions"><a class="button secondary" href="#prices">Открыть прейскурант</a></div>
+        </section>
       </div>
     </section>
     <section class="wrap section info-page editorial-page" id="patient-rights" data-route="pacientam/prava/" aria-labelledby="patient-rights-title" data-search data-page-only>
+      <a class="section-back text-action" href="#patients">← Пациентам</a>
       <header class="section-head"><h2 id="patient-rights-title">Права пациента и меддокументы</h2></header>
-      <div class="info-layout">
-        <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#medical-records">Как получить выписку</a>
-          <a href="#medical-record-forms">Документы и бланки</a>
-          <a href="#patient-rights-law">Права и обязанности пациента</a>
-        </nav>
-        <div class="info-content">
-          <section class="info-block">
-            <h3 id="medical-records" data-search>Как получить выписку или копии</h3><p>Пациент может запросить копию медицинской документации или выписку.</p><dl class="record document-steps"><dt>Куда подать заявление</dt><dd data-demo>* Лично администратору. У него можно получить и заполнить бланк заявления.</dd><dt>Что приложить</dt><dd data-demo>* Возьмите документ, удостоверяющий личность. Представителю также понадобятся документы о полномочиях</dd><dt>Где получить ответ</dt><dd data-demo>* Администратор сообщит о готовности. Выписку можно забрать в мастерской</dd></dl>
-          </section>
-          <section class="info-block" id="medical-record-forms">
-            <h3>Документы и бланки</h3>
-            <ul class="document-cards">
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Порядок выдачи копий медицинских документов</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-              <li class="document-card" data-fillable>
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Бланк заявления на выдачу выписки или копий</strong>
-                  <p class="document-meta">PDF · DOCX для заполнения </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-          <section class="info-block" id="patient-rights-law">
-            <h3>Права и обязанности пациента</h3>
-            <p>Федеральный закон № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации».</p>
-            <ul class="document-list">
-              <li><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/2912a75fd9253758c03a8c9069299a513b58b620/">Статья 19. Право на медицинскую помощь</a></li>
-              <li><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/d2872d82b3b26ca307971f590ce02dd37f71cafc/">Статья 22. Информация о состоянии здоровья</a></li>
-              <li><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/1abc990dfeaa52e7e4915c4782380c16cea341c2/">Статья 27. Обязанности граждан в сфере охраны здоровья</a></li>
-            </ul>
-            <div class="actions"><a class="button primary" href="tel:+79082120134">Связаться с администратором</a></div>
-          </section>
-        </div>
+      <div class="info-content">
+
+        <section class="info-block">
+          <h3 id="medical-records" data-search>Как получить выписку или копии</h3><dl class="record document-steps"><dt>Куда подать заявление</dt><dd data-demo>* Лично администратору. У него можно получить и заполнить бланк заявления.</dd><dt>Что приложить</dt><dd data-demo>* Возьмите документ, удостоверяющий личность. Представителю также понадобятся документы о полномочиях</dd><dt>Где получить ответ</dt><dd data-demo>* Администратор сообщит о готовности. Выписку можно забрать в мастерской</dd></dl>
+        </section>
+        <section class="info-block" id="medical-record-forms">
+          <h3>Документы и бланки</h3>
+          <ul class="document-cards">
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Порядок выдачи копий медицинских документов</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+            <li class="document-card" data-fillable>
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Бланк заявления на выдачу выписки или копий</strong>
+                <p class="document-meta">PDF · DOCX для заполнения </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="info-block" id="patient-rights-law">
+          <h3>Права и обязанности пациента</h3>
+          <p>Федеральный закон № 323-ФЗ «Об основах охраны здоровья граждан в Российской Федерации».</p>
+          <ul class="document-list">
+            <li><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/2912a75fd9253758c03a8c9069299a513b58b620/">Статья 19. Право на медицинскую помощь</a></li>
+            <li><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/d2872d82b3b26ca307971f590ce02dd37f71cafc/">Статья 22. Информация о состоянии здоровья</a></li>
+            <li><a href="https://www.consultant.ru/document/cons_doc_LAW_121895/1abc990dfeaa52e7e4915c4782380c16cea341c2/">Статья 27. Обязанности граждан в сфере охраны здоровья</a></li>
+          </ul>
+          <div class="actions"><a class="button primary" href="tel:+79082120134">Связаться с администратором</a></div>
+        </section>
       </div>
     </section>
     <section class="wrap section info-page editorial-page" id="feedback" data-route="pacientam/obratnaya-svyaz/" aria-labelledby="feedback-title" data-search data-page-only>
+      <a class="section-back text-action" href="#patients">← Пациентам</a>
       <header class="section-head"><h2 id="feedback-title">Обращения, отзывы и анкета</h2></header>
-      <div class="info-layout">
-        <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#appeals">Обратиться в клинику</a>
-          <a href="#reviews">Оставить отзыв</a>
-          <a href="#quality-survey">Анкета</a>
-        </nav>
-        <div class="info-content">
-          <section class="info-block" id="appeals" data-search><h3>Решить вопрос с клиникой</h3><p data-demo>* Обращение можно оставить у администратора. Укажите, как с вами связаться. Для обсуждения вопроса с руководителем попросите записать на личный приём.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a><a class="button secondary" href="mailto:Luxstomatologia@mail.ru">Написать в клинику</a></div><details class="authority-guide" id="appeals-supervision"><summary>Куда ещё обратиться</summary></details></section>
-          <section class="info-block" id="reviews" data-search><h3>Оставить публичный отзыв</h3><p>Отзыв будет виден пользователям сервиса, который вы выберете.</p><div class="actions"><a class="button secondary" href="https://2gis.ru/krasnoyarsk/firm/70000001038374368/tab/reviews">Отзывы в 2ГИС</a><a class="button secondary" href="https://yandex.ru/maps/org/plombir/69698204633/reviews/">Отзывы в Яндексе</a></div></section>
-          <section class="info-block" id="quality-survey" data-search>
-            <h3 id="survey-title">Анкета качества обслуживания</h3>
-            <p id="survey-scale-note">Оцените условия визита. 1 — плохо, 5 — отлично.</p>
-            <form class="survey" aria-labelledby="survey-title" aria-describedby="survey-scale-note">
-              <fieldset class="survey-item">
-                <legend>Удобство записи</legend>
-                <div class="survey-scale">
-                  <label><input class="sr-only" type="radio" name="survey-booking" value="1" required><span>1</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-booking" value="2" required><span>2</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-booking" value="3" required><span>3</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-booking" value="4" required><span>4</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-booking" value="5" required><span>5</span></label>
-                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-booking" value="skip" required><span>Не могу оценить</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="survey-item">
-                <legend>Время ожидания приёма</legend>
-                <div class="survey-scale">
-                  <label><input class="sr-only" type="radio" name="survey-waiting" value="1" required><span>1</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-waiting" value="2" required><span>2</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-waiting" value="3" required><span>3</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-waiting" value="4" required><span>4</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-waiting" value="5" required><span>5</span></label>
-                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-waiting" value="skip" required><span>Не могу оценить</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="survey-item">
-                <legend>Общение с сотрудниками</legend>
-                <div class="survey-scale">
-                  <label><input class="sr-only" type="radio" name="survey-staff" value="1" required><span>1</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-staff" value="2" required><span>2</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-staff" value="3" required><span>3</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-staff" value="4" required><span>4</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-staff" value="5" required><span>5</span></label>
-                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-staff" value="skip" required><span>Не могу оценить</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="survey-item">
-                <legend>Комфорт в мастерской</legend>
-                <div class="survey-scale">
-                  <label><input class="sr-only" type="radio" name="survey-comfort" value="1" required><span>1</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-comfort" value="2" required><span>2</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-comfort" value="3" required><span>3</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-comfort" value="4" required><span>4</span></label>
-                  <label><input class="sr-only" type="radio" name="survey-comfort" value="5" required><span>5</span></label>
-                  <label class="survey-skip"><input class="sr-only" type="radio" name="survey-comfort" value="skip" required><span>Не могу оценить</span></label>
-                </div>
-              </fieldset>
-              <div class="survey-actions">
-                <button class="button primary" type="submit">Отправить оценки</button>
-                <p class="survey-status" role="status"></p>
+      <div class="info-content">
+
+        <section class="info-block" id="appeals" data-search><h3>Решить вопрос с клиникой</h3><p data-demo>* Обращение можно оставить у администратора. Укажите, как с вами связаться. Для обсуждения вопроса с руководителем попросите записать на личный приём.</p><div class="actions"><a class="button primary" href="tel:+79082120134">Позвонить администратору</a><a class="button secondary" href="mailto:Luxstomatologia@mail.ru">Написать в клинику</a></div><details class="authority-guide" id="appeals-supervision"><summary>Куда ещё обратиться</summary></details></section>
+        <section class="info-block" id="reviews" data-search><h3>Оставить публичный отзыв</h3><p>Отзыв будет виден пользователям сервиса, который вы выберете.</p><div class="actions"><a class="button secondary" href="https://2gis.ru/krasnoyarsk/firm/70000001038374368/tab/reviews">Отзывы в 2ГИС</a><a class="button secondary" href="https://yandex.ru/maps/org/plombir/69698204633/reviews/">Отзывы в Яндексе</a></div></section>
+        <section class="info-block" id="quality-survey" data-search>
+          <h3 id="survey-title">Отзыв о визите</h3>
+          <div class="actions published-only"><a class="button secondary" href="mailto:Luxstomatologia@mail.ru?subject=Отзыв%20о%20визите">Написать о визите</a></div>
+          <p class="draft-only" id="survey-scale-note">Оцените условия визита. 1 — плохо, 5 — отлично.</p>
+          <form class="survey draft-only" method="post" aria-labelledby="survey-title" aria-describedby="survey-scale-note">
+            <fieldset class="survey-item">
+              <legend>Удобство записи</legend>
+              <div class="survey-scale">
+                <label><input class="sr-only" type="radio" name="survey-booking" value="1" required><span>1</span></label>
+                <label><input class="sr-only" type="radio" name="survey-booking" value="2" required><span>2</span></label>
+                <label><input class="sr-only" type="radio" name="survey-booking" value="3" required><span>3</span></label>
+                <label><input class="sr-only" type="radio" name="survey-booking" value="4" required><span>4</span></label>
+                <label><input class="sr-only" type="radio" name="survey-booking" value="5" required><span>5</span></label>
+                <label class="survey-skip"><input class="sr-only" type="radio" name="survey-booking" value="skip" required><span>Не могу оценить</span></label>
               </div>
-            </form>
-          </section>
-        </div>
+            </fieldset>
+            <fieldset class="survey-item">
+              <legend>Время ожидания приёма</legend>
+              <div class="survey-scale">
+                <label><input class="sr-only" type="radio" name="survey-waiting" value="1" required><span>1</span></label>
+                <label><input class="sr-only" type="radio" name="survey-waiting" value="2" required><span>2</span></label>
+                <label><input class="sr-only" type="radio" name="survey-waiting" value="3" required><span>3</span></label>
+                <label><input class="sr-only" type="radio" name="survey-waiting" value="4" required><span>4</span></label>
+                <label><input class="sr-only" type="radio" name="survey-waiting" value="5" required><span>5</span></label>
+                <label class="survey-skip"><input class="sr-only" type="radio" name="survey-waiting" value="skip" required><span>Не могу оценить</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="survey-item">
+              <legend>Общение с сотрудниками</legend>
+              <div class="survey-scale">
+                <label><input class="sr-only" type="radio" name="survey-staff" value="1" required><span>1</span></label>
+                <label><input class="sr-only" type="radio" name="survey-staff" value="2" required><span>2</span></label>
+                <label><input class="sr-only" type="radio" name="survey-staff" value="3" required><span>3</span></label>
+                <label><input class="sr-only" type="radio" name="survey-staff" value="4" required><span>4</span></label>
+                <label><input class="sr-only" type="radio" name="survey-staff" value="5" required><span>5</span></label>
+                <label class="survey-skip"><input class="sr-only" type="radio" name="survey-staff" value="skip" required><span>Не могу оценить</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="survey-item">
+              <legend>Комфорт в мастерской</legend>
+              <div class="survey-scale">
+                <label><input class="sr-only" type="radio" name="survey-comfort" value="1" required><span>1</span></label>
+                <label><input class="sr-only" type="radio" name="survey-comfort" value="2" required><span>2</span></label>
+                <label><input class="sr-only" type="radio" name="survey-comfort" value="3" required><span>3</span></label>
+                <label><input class="sr-only" type="radio" name="survey-comfort" value="4" required><span>4</span></label>
+                <label><input class="sr-only" type="radio" name="survey-comfort" value="5" required><span>5</span></label>
+                <label class="survey-skip"><input class="sr-only" type="radio" name="survey-comfort" value="skip" required><span>Не могу оценить</span></label>
+              </div>
+            </fieldset>
+            <div class="survey-actions">
+              <button class="button primary" type="submit">Отправить оценки</button>
+              <p class="survey-status" role="status"></p>
+            </div>
+          </form>
+        </section>
       </div>
     </section>
     <section class="wrap section info-page editorial-page" id="guarantees" data-route="pacientam/oms/" aria-labelledby="guarantees-title" data-search data-page-only>
+      <a class="section-back text-action" href="#patients">← Пациентам</a>
       <header class="section-head"><h2 id="guarantees-title">ОМС и справочная информация</h2></header>
-      <div class="info-layout">
-        <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#oms-programs">Госгарантии и ОМС</a>
-          <a href="#standards">Стандарты и рекомендации</a>
-        </nav>
-        <div class="info-content">
-          <section class="info-block" id="oms-programs"><h3>Госгарантии и ОМС</h3><p><strong data-demo>* Клиника оказывает услуги на платной основе.</strong> Для помощи по ОМС можно выбрать организацию, которая участвует в территориальной программе.</p>
-                <ul class="document-list">
-                  <li><a href="https://www.consultant.ru/document/cons_doc_LAW_523638/">Федеральная программа госгарантий на 2026 год (№ 2188)</a></li>
-                  <li><a href="https://kraszdrav.ru/documents/territorialnaya_programma_gosudarstvennih_garantiy/territorialnaya_programma_gosudarstvennih_garantiy_krasnoyarskogo_kraya/2026_god">Территориальная программа Красноярского края</a></li>
-                </ul><dl class="record"><dt>Договоры со страховщиками ОМС</dt><dd data-demo>* Отсутствуют</dd><dt>Сроки ожидания и показатели качества</dt><dd>Сроки ожидания плановой помощи — в пункте 1.22 приложения № 1. Показатели — в разделе «Критерии доступности и качества медицинской помощи».</dd><dt>Госпитализация</dt><dd data-demo>* Помощь оказывается амбулаторно</dd><dt>Диспансеризация прикреплённого населения</dt><dd data-demo>* Прикреплённого населения нет</dd></dl></section>
-          <section class="info-block" id="standards" data-search><h3>Стандарты, рекомендации и лекарства</h3><p>В перечне Росздравнадзора есть порядок оказания стоматологической помощи взрослым.</p><ul class="document-list">
-                  <li><a href="https://roszdravnadzor.gov.ru/medactivities/statecontrol/standards">Порядки и стандарты медицинской помощи</a></li>
-                  <li><a href="https://cr.minzdrav.gov.ru/">Клинические рекомендации Минздрава</a></li>
-                  <li><a href="https://www.consultant.ru/document/cons_doc_LAW_522588/">ЖНВЛП, препараты для отдельных заболеваний и перечень для врачебных комиссий</a></li>
-                  <li><a href="https://www.consultant.ru/document/cons_doc_LAW_4208/">Лекарства, отпускаемые бесплатно или со скидкой</a></li>
-                </ul></section>
-        </div>
+      <div class="info-content">
+
+        <section class="info-block" id="oms-programs"><h3>Госгарантии и ОМС</h3><p><strong data-demo>* Клиника оказывает услуги на платной основе.</strong> Для помощи по ОМС можно выбрать организацию, которая участвует в территориальной программе.</p>
+              <ul class="document-list">
+                <li><a href="https://www.consultant.ru/document/cons_doc_LAW_523638/">Федеральная программа госгарантий на 2026 год (№ 2188)</a></li>
+                <li><a href="https://kraszdrav.ru/documents/territorialnaya_programma_gosudarstvennih_garantiy/territorialnaya_programma_gosudarstvennih_garantiy_krasnoyarskogo_kraya/2026_god">Территориальная программа Красноярского края</a></li>
+              </ul><dl class="record"><dt>Договоры со страховщиками ОМС</dt><dd data-demo>* Отсутствуют</dd><dt>Сроки ожидания и показатели качества</dt><dd>Сроки ожидания плановой помощи — в пункте 1.22 приложения № 1. Показатели — в разделе «Критерии доступности и качества медицинской помощи».</dd><dt>Госпитализация</dt><dd data-demo>* Помощь оказывается амбулаторно</dd><dt>Диспансеризация прикреплённого населения</dt><dd data-demo>* Прикреплённого населения нет</dd></dl></section>
+        <section class="info-block" id="standards" data-search><h3>Стандарты, рекомендации и лекарства</h3><p>В перечне Росздравнадзора есть порядок оказания стоматологической помощи взрослым.</p><ul class="document-list">
+                <li><a href="https://roszdravnadzor.gov.ru/medactivities/statecontrol/standards">Порядки и стандарты медицинской помощи</a></li>
+                <li><a href="https://cr.minzdrav.gov.ru/">Клинические рекомендации Минздрава</a></li>
+                <li><a href="https://www.consultant.ru/document/cons_doc_LAW_522588/">ЖНВЛП, препараты для отдельных заболеваний и перечень для врачебных комиссий</a></li>
+                <li><a href="https://www.consultant.ru/document/cons_doc_LAW_4208/">Лекарства, отпускаемые бесплатно или со скидкой</a></li>
+              </ul></section>
       </div>
     </section>
 
@@ -945,38 +907,43 @@
       <section class="wrap visit-booking" id="booking" tabindex="-1" aria-labelledby="booking-title" data-search>
         <div class="booking-copy button-dark" data-home-booking>
           <h2 id="booking-title">Запись на приём</h2>
-          <p>Позвоните в мастерскую, чтобы выбрать врача и время приёма.</p><p data-demo>* На первом визите врач проведёт осмотр и объяснит, какие варианты можно обсудить. Предварительный план и смету можно взять с собой.</p>
-          <div class="actions">
+          <p>Администратор поможет выбрать врача и время приёма.</p>
+          <div class="actions draft-only">
             <a class="button primary" href="tel:+79082120134">Позвонить 8&nbsp;(908)&nbsp;212-01-34</a>
           </div>
         </div>
         <div class="booking-copy" data-contacts-booking hidden>
-          <h2 id="contact-booking-title">Обратный звонок</h2>
-          <p>Оставьте номер, чтобы администратор связался с вами и помог выбрать время приёма или перенести визит.</p>
+          <h2 id="contact-booking-title">Запись и перенос визита</h2>
+          <p>Для переноса записи сообщите администратору дату и время визита.</p>
         </div>
-        <form class="callback-form" aria-labelledby="callback-title" tabindex="-1">
-          <h3 id="callback-title">Обратный звонок</h3>
-          <div class="booking-selection" hidden></div>
-          <label class="callback-field">
-            Имя <span>(необязательно)</span>
-            <input type="text" autocomplete="off" placeholder="Как к вам обращаться">
-          </label>
-          <label class="callback-field" for="callback-phone">
-            Телефон
-            <input id="callback-phone" type="tel" autocomplete="off" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
-          </label>
-          <div class="callback-consent">
-            <input id="callback-agree" type="checkbox" required>
-            <div>
-              <label for="callback-agree">Даю согласие на обработку персональных данных</label>
-              <div class="callback-docs">
-                <a href="#callback-consent" data-form-document="callback-consent">Текст согласия</a>
-                <a href="#privacy" data-form-document="privacy">Политика обработки данных</a>
+        <form class="callback-form" method="post" aria-labelledby="callback-title" tabindex="-1">
+          <h3 id="callback-title" class="draft-only">Обратный звонок</h3>
+          <div class="booking-selection" role="status" hidden></div>
+          <div class="actions published-only">
+            <a class="button primary" href="tel:+79082120134">Позвонить 8&nbsp;(908)&nbsp;212-01-34</a>
+          </div>
+          <div class="callback-fields draft-only">
+            <label class="callback-field">
+              Имя <span>(необязательно)</span>
+              <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+            </label>
+            <label class="callback-field" for="callback-phone">
+              Телефон
+              <input id="callback-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+            </label>
+            <div class="callback-consent">
+              <input id="callback-agree" name="consent" type="checkbox" required>
+              <div>
+                <label for="callback-agree">Даю согласие на обработку персональных данных</label>
+                <div class="callback-docs">
+                  <a href="#callback-consent" data-form-document="callback-consent">Текст согласия</a>
+                  <a href="#privacy" data-form-document="privacy">Политика обработки данных</a>
+                </div>
               </div>
             </div>
+            <button class="button primary" type="submit">Перезвоните мне</button>
+            <p id="callback-note" role="status"></p>
           </div>
-          <button class="button primary" type="submit">Перезвоните мне</button>
-          <p id="callback-note" role="status"></p>
           <details class="booking-preparation">
             <summary>Что взять с собой</summary>
             <p data-demo></p>
@@ -990,7 +957,7 @@
       <header class="section-head"><h2 id="sitemap-title">Карта сайта</h2></header>
       <div class="actions sitemap-quick"><a class="button primary" href="#booking">Записаться</a><a class="button secondary" href="#prices">Посмотреть цены</a><a class="button secondary" href="#contact-entry">Найти вход</a></div>
       <nav class="sitemap-links" aria-label="Все разделы сайта">
-<div><h3>Лечение</h3><ul><li><a href="#service-catalog">Услуги</a></li><li><a href="#service-diagnostika">Диагностика</a></li><li><a href="#service-terapiya">Терапия и лечение</a></li><li><a href="#service-gigiena">Профессиональная гигиена</a></li><li><a href="#service-ortopediya">Ортопедия и протезирование</a></li><li><a href="#service-hirurgiya">Хирургия</a></li><li><a href="#service-implantaciya">Имплантация</a></li><li><a href="#prices">Прайс</a></li><li><a href="#doctors">Врачи</a></li></ul></div><div><h3>Пациентам</h3><ul><li><a href="#patients">Все материалы</a></li><li><a href="#first-visit">Запись и первый приём</a></li><li><a href="#paid-services">Правила и договоры</a></li><li><a href="#patient-rights">Права пациента и меддокументы</a></li><li><a href="#feedback">Обращения, отзывы и анкета</a></li><li><a href="#guarantees">ОМС и справочная информация</a></li><li><a href="#site-data">Сайт и данные</a></li></ul></div><div><h3>Мастерская</h3><ul><li><a href="#about">О клинике</a></li><li><a href="#clinic-identity">Реквизиты и лицензия</a></li><li><a href="#documents">Сведения о клинике</a></li><li><a href="#contacts">Контакты</a></li><li><a href="#supervision">Контролирующие органы</a></li></ul></div>
+<div><h3>Лечение</h3><ul><li><a href="#service-catalog">Услуги</a></li><li><a href="#service-diagnostika">Диагностика</a></li><li><a href="#service-terapiya">Лечение зубов</a></li><li><a href="#service-gigiena">Профессиональная гигиена</a></li><li><a href="#service-ortopediya">Ортопедия и протезирование</a></li><li><a href="#service-hirurgiya">Хирургия</a></li><li><a href="#service-implantaciya">Имплантация</a></li><li><a href="#prices">Прайс</a></li><li><a href="#doctors">Врачи</a></li></ul></div><div><h3>Пациентам</h3><ul><li><a href="#patients">Все материалы</a></li><li><a href="#first-visit">Запись и первый приём</a></li><li><a href="#paid-services">Правила и договоры</a></li><li><a href="#patient-rights">Права пациента и меддокументы</a></li><li><a href="#feedback">Обращения, отзывы и анкета</a></li><li><a href="#guarantees">ОМС и справочная информация</a></li><li><a href="#site-data">Сайт и данные</a></li></ul></div><div><h3>Мастерская</h3><ul><li><a href="#about">О клинике</a></li><li><a href="#clinic-identity">Реквизиты и лицензия</a></li><li><a href="#documents">Сведения о клинике</a></li><li><a href="#contacts">Контакты</a></li><li><a href="#supervision">Контролирующие органы</a></li></ul></div>
       </nav>
     </section>
 
@@ -1017,7 +984,7 @@
               <p id="entry-landmark" data-demo>* От остановки идите к дому 21. У входа ищите графитовую вывеску «Пломбир» со стороны улицы.</p>
               <div class="actions"><a class="button secondary" href="https://2gis.ru/krasnoyarsk/firm/70000001038374368">Открыть в 2ГИС</a></div>
             </div>
-            <figure class="contact-photo"><img src="assets/exterior.webp" alt="Вывеска мастерской «Пломбир» на фасаде" loading="lazy"><figcaption><button class="button secondary" type="button" data-entry-photo aria-haspopup="dialog">Увеличить фото входа</button></figcaption></figure>
+            <figure class="contact-photo"><img src="assets/exterior.webp" width="1600" height="1200" alt="Вывеска мастерской «Пломбир» на фасаде" loading="lazy"><figcaption><button class="button secondary" type="button" data-entry-photo aria-haspopup="dialog">Увеличить фото входа</button></figcaption></figure>
             <section class="entrance-access" id="entrance-access" aria-labelledby="entrance-access-title">
               <h4 id="entrance-access-title">Доступность входа</h4>
               <dl class="record"><dt>Ступени и порог</dt><dd>—</dd><dt>Пандус</dt><dd>—</dd><dt>Кнопка вызова</dt><dd>—</dd></dl>
@@ -1031,63 +998,45 @@
       </div>
     </section>
     <section class="wrap section info-page" id="site-data" data-route="pacientam/sait-i-dannye/" aria-labelledby="site-data-title" data-search data-page-only>
+      <a class="section-back text-action" href="#patients">← Пациентам</a>
       <header class="section-head"><h2 id="site-data-title">Сайт и данные</h2></header>
-      <div class="info-layout">
-        <nav class="info-index" aria-label="На этой странице">
-          <p>На этой странице</p>
-          <a href="#privacy">Персональные данные</a>
-          <a href="#callback-consent">Согласие на обратный звонок</a>
-          <a href="#cookies">Настройки cookies</a>
-        </nav>
-        <div class="info-content">
-          <section class="info-block" id="privacy" aria-labelledby="privacy-title" data-search>
-            <h3 id="privacy-title">Персональные данные</h3>
-            <ul class="document-cards">
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Политика обработки персональных данных</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Сведения о требованиях к защите персональных данных</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-          <section class="info-block" id="callback-consent" aria-labelledby="callback-consent-title" data-search>
-            <h3 id="callback-consent-title">Согласие на обратный звонок</h3>
-            <ul class="document-cards">
-              <li class="document-card">
-                <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
-                <div class="document-info">
-                  <strong class="document-title">Согласие на обработку данных для обратного звонка</strong>
-                  <p class="document-meta">PDF </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-          <section class="info-block" id="cookies" aria-labelledby="cookies-title" data-search>
-            <h3 id="cookies-title">Настройки cookies</h3>
-            <p>Сайт сохраняет ваш выбор и настройки чтения в локальном хранилище браузера. Изменить настройку можно в любой момент.</p>
-            <form class="cookie-settings" id="cookie-settings" aria-labelledby="cookies-title">
-              <div class="cookie-setting">
-                <div><h4>Необходимые</h4><p>Запоминают ваш выбор и настройки доступности.</p></div>
-                <span class="cookie-always">Всегда включены</span>
+      <div class="info-content">
+
+        <section class="info-block" id="privacy" aria-labelledby="privacy-title" data-search>
+          <h3 id="privacy-title">Персональные данные</h3>
+          <ul class="document-cards">
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Политика обработки персональных данных</strong>
+                <p class="document-meta">PDF </p>
               </div>
-              <label class="cookie-setting">
-                <span><strong>Дополнительные</strong><span class="cookie-description">Разрешение для необязательных функций сайта.</span></span>
-                <input type="checkbox" id="cookie-extras" aria-label="Разрешить дополнительные cookies">
-              </label>
-              <div class="actions"><button class="button primary" type="submit">Сохранить настройки</button></div>
-              <p class="cookie-status" id="cookie-status" role="status"></p>
-            </form>
-          </section>
-        </div>
+            </li>
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Сведения о требованиях к защите персональных данных</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="info-block" id="callback-consent" aria-labelledby="callback-consent-title" data-search>
+          <h3 id="callback-consent-title">Согласие на обратный звонок</h3>
+          <ul class="document-cards">
+            <li class="document-card">
+              <div class="document-thumb" aria-hidden="true"><span>PDF</span></div>
+              <div class="document-info">
+                <strong class="document-title">Согласие на обработку данных для обратного звонка</strong>
+                <p class="document-meta">PDF </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="info-block" id="cookies" aria-labelledby="cookies-title" data-search>
+          <h3 id="cookies-title">Настройки чтения</h3>
+          <p>Размер текста, цветовая схема и другие настройки доступности сохраняются в этом браузере. Чтобы их изменить, нажмите кнопку «Версия для слабовидящих» в шапке сайта.</p>
+        </section>
       </div>
     </section>
   </main>
@@ -1105,29 +1054,21 @@
       <nav class="footer-links" aria-label="Пациентам">
         <h2>Пациентам</h2>
         <a href="#patients" data-page-link>Памятки и документы</a>
-        <a href="#service-catalog" data-page-link>Услуги</a>
-        <a href="#doctors" data-page-link>Врачи</a>
-        <a href="#prices" data-page-link>Прайс</a>
         <a href="#first-visit">Первый приём</a>
         <a href="#paid-services">Правила и договоры</a>
-        <a href="#quality-survey">Анкета качества</a>
+        <a href="#quality-survey">Отзыв о визите</a>
         <a href="#site-data">Сайт и данные</a>
       </nav>
       <nav class="footer-links" aria-label="О клинике">
         <h2>О клинике</h2>
         <a href="#about" data-page-link>О мастерской</a>
-        <a href="#documents">Сведения о клинике</a>
         <a href="#license">Медицинская лицензия</a>
         <a href="#supervision">Контролирующие органы</a>
         <a href="#accessibility">Доступная среда</a>
       </nav>
-      <nav class="footer-links" aria-label="Сайт">
-        <h2>Сайт</h2>
-        <a href="#sitemap">Карта сайта</a>
-      </nav>
     </div>
     <div class="wrap footer-bottom">
-      <p><a href="#clinic-identity">Реквизиты организации</a> · <a href="#license">Сведения о лицензии</a> · <a href="#cookies">Настройки cookies</a></p>
+      <nav class="footer-meta" aria-label="Справочные ссылки"><a href="#clinic-identity">Реквизиты организации</a><a href="#cookies">Настройки чтения</a><a href="#sitemap">Карта сайта</a></nav>
       <p>Имеются противопоказания. Необходима консультация специалиста.</p>
     </div>
   </footer>
@@ -1136,8 +1077,8 @@
     <header class="dialog-header"><h2 id="entry-photo-title">Вход в мастерскую</h2><form method="dialog"><button class="button secondary" aria-label="Закрыть фото">Закрыть</button></form></header>
   </dialog>
   <dialog id="booking-dialog" class="site-dialog" aria-labelledby="booking-dialog-title">
-    <header class="dialog-header"><h2 id="booking-dialog-title">Запись на приём</h2><form method="dialog"><button class="button secondary" type="submit" autofocus>Закрыть</button></form></header>
-    <div class="booking-dialog-actions"><a class="button secondary" href="tel:+79082120134">Позвонить в мастерскую</a></div>
+    <header class="dialog-header"><h2 id="booking-dialog-title">Запись на приём</h2><form method="dialog"><button class="button secondary" type="submit">Закрыть</button></form></header>
+    <div class="booking-dialog-actions draft-only"><a class="button secondary" href="tel:+79082120134">Позвонить в мастерскую</a></div>
     <div class="booking-dialog-form"></div>
   </dialog>
   <dialog id="form-document" class="site-dialog" aria-labelledby="form-document-title">
