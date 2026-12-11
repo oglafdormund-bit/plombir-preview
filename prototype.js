@@ -119,14 +119,33 @@ function withSelection(href, {service, doctor} = {}) {
   return url.href;
 }
 
-const doctorsByDirection = {
-  diagnostika: 'profile-nassonova', terapiya: 'profile-nassonova', gigiena: 'profile-nassonova',
-  ortopediya: 'profile-svishchev', implantaciya: 'profile-svishchev',
-};
+const doctorsByDirection = new Map();
+for (const service of document.querySelectorAll('.service-detail')) {
+  const doctors = [];
+  for (const option of service.querySelectorAll('[data-service-doctor]')) {
+    const profile = document.getElementById(option.dataset.serviceDoctor);
+    if (!profile) {
+      option.hidden = true;
+      continue;
+    }
+    doctors.push(profile.id);
+    const name = profile.querySelector('h3').textContent;
+    option.querySelector('.service-doctor-name').textContent = name;
+    option.querySelector('.service-doctor').append(profile.querySelector('.profile-role').cloneNode(true), profile.querySelector('.profile-schedule').cloneNode(true));
+    const bookingLink = option.querySelector('a[href$="#booking"]');
+    const profileLink = option.querySelector('[data-service-profile]');
+    bookingLink.dataset.bookDoctor = profile.id;
+    profileLink.href = withSelection(hrefFor(profile.id, true), {service: service.id});
+    for (const link of [bookingLink, profileLink]) link.setAttribute('aria-label', `${link.textContent.trim()} — ${name}`);
+  }
+  doctorsByDirection.set(directionFor(service), doctors);
+}
+
 function directionFor(service) {
   if (!service) return '';
   if (service.classList.contains('service-detail')) return service.id.replace(/^service-/, '');
-  return service.querySelector('[data-price-for]')?.dataset.priceFor.replace(/^price-/, '');
+  const rate = document.getElementById(service.querySelector('[data-price-item]')?.dataset.priceItem);
+  return rate?.closest('tbody[data-direction]')?.dataset.direction;
 }
 
 function bookingChoice(params) {
@@ -136,7 +155,7 @@ function bookingChoice(params) {
   const chosenDoctor = doctor?.matches('.team-profile') ? doctor : null;
   return {
     service: chosenService,
-    doctor: chosenDoctor && (!chosenService || doctorsByDirection[directionFor(chosenService)] === chosenDoctor.id)
+    doctor: chosenDoctor && (!chosenService || doctorsByDirection.get(directionFor(chosenService))?.includes(chosenDoctor.id))
       ? chosenDoctor : null,
   };
 }
@@ -177,13 +196,9 @@ for (const link of document.querySelectorAll('main a[href$="#booking"]')) {
   const service = link.closest('.service, .service-detail');
   const doctor = link.closest('.team-profile, .doctor-card');
   const profile = link.dataset.bookDoctor || doctor?.querySelector('a[href*="#profile-"]')?.hash.slice(1) || doctor?.id;
-  const inherited = profile && doctorsByDirection[directionFor(selectedService)] === profile ? selectedService : null;
+  const inherited = profile && doctorsByDirection.get(directionFor(selectedService))?.includes(profile) ? selectedService : null;
   const chosenService = link.dataset.bookService || service?.id || inherited?.id;
   if (chosenService || profile) setBookingLink(link, {service: chosenService, doctor: profile});
-}
-
-for (const link of document.querySelectorAll('.service-detail a[href*="#profile-"]')) {
-  link.href = withSelection(link.href, {service: link.closest('.service-detail').id});
 }
 
 function plainClick(event) {
@@ -216,10 +231,7 @@ for (const node of document.querySelectorAll('[data-payment-methods]')) {
 renderBooking(route);
 if (!openedPage) window.addEventListener('popstate', () => renderBooking(new URLSearchParams(location.search)));
 
-for (const target of document.querySelectorAll('[data-doctor-schedule]')) {
-  const profile = document.getElementById(target.dataset.doctorSchedule);
-  target.append(profile.querySelector('.profile-role').cloneNode(true), profile.querySelector('.profile-schedule').cloneNode(true));
-}
+document.querySelector('[data-clinic-hours]').textContent = document.querySelector('#clinic-hours').textContent;
 document.querySelector('#appeals-supervision').append(document.querySelector('#supervision ul').cloneNode(true));
 
 function actionIcon(name) {
@@ -302,30 +314,41 @@ const priceGroup = document.querySelector('#price-group');
 const priceReset = document.querySelector('#price-reset');
 const priceBook = document.querySelector('#price-book');
 const priceDoctor = document.querySelector('#price-doctor');
+const priceGroups = [...document.querySelectorAll('#prices tbody[data-direction]')];
 const commonSearchTerms = [
   ['корон'], ['пломб'], ['чист', 'гигиен'], ['сним', 'рентген'],
   ['удал', 'вырв'], ['леч', 'терап'], ['имплант'], ['оплат', 'оплачив'],
 ];
-for (const summary of document.querySelectorAll('[data-price-for], [data-price-item]')) {
-  const {priceFor, priceItem} = summary.dataset;
-  const row = priceItem ? document.getElementById(priceItem) : document.querySelector('#' + priceFor + ' [data-price-row]');
+for (const group of priceGroups) {
+  priceGroup.add(new Option(group.querySelector('.price-group-title').textContent.trim(), group.dataset.direction));
+}
+for (const summary of document.querySelectorAll('[data-price-item]')) {
+  const row = document.getElementById(summary.dataset.priceItem);
+  if (!row) {
+    summary.hidden = true;
+    continue;
+  }
   summary.textContent = row.cells[2].textContent + ' ₽';
+  const condition = row.cells[0].querySelector('.price-condition');
+  if (condition) summary.append(condition.cloneNode(true));
 }
 
 function fillRate(container, row, showUnit = false) {
   const [name, unit, amount] = row.cells;
   const label = document.createElement('span');
   const price = document.createElement('strong');
-  label.dataset.demo = '';
-  price.dataset.demo = '';
-  label.textContent = name.textContent;
+  const condition = name.querySelector('.price-condition');
+  label.textContent = condition ? name.firstChild.textContent.trim() : name.textContent;
+  if (condition) label.append(condition.cloneNode(true));
   price.textContent = amount.textContent + ' ₽';
   if (showUnit) price.append(' / ' + unit.textContent.replace(/^\*\s*/, ''));
   container.append(label, price);
 }
 
 for (const rate of document.querySelectorAll('[data-catalog-rate]')) {
-  fillRate(rate, document.getElementById(rate.dataset.catalogRate));
+  const row = document.getElementById(rate.dataset.catalogRate);
+  if (row) fillRate(rate, row);
+  else rate.hidden = true;
 }
 for (const list of document.querySelectorAll('[data-prices-from]')) {
   for (const row of document.querySelectorAll('#' + list.dataset.pricesFrom + ' [data-price-row]')) {
@@ -335,12 +358,19 @@ for (const list of document.querySelectorAll('[data-prices-from]')) {
     fillRate(item, row, true);
     list.append(item);
   }
+  if (list.hasAttribute('data-remaining-rates') && !list.children.length) list.closest('details').hidden = true;
+}
+for (const row of document.querySelectorAll('#prices [data-price-row]')) {
+  const unit = document.createElement('span');
+  unit.className = 'price-unit-mobile';
+  unit.textContent = row.cells[1].textContent.replace(/^\*\s*/, '');
+  row.cells[2].append(unit);
 }
 function filterPrices() {
   const words = searchTerms(priceQuery.value);
   let visible = 0;
   const matchingDirections = [];
-  for (const group of document.querySelectorAll('#prices tbody[data-direction]')) {
+  for (const group of priceGroups) {
     const directionMatches = !priceGroup.value || priceGroup.value === group.dataset.direction;
     let groupMatches = false;
     for (const row of group.querySelectorAll('[data-price-row]')) {
@@ -360,32 +390,42 @@ function filterPrices() {
   const direction = priceGroup.value || (matchingDirections.length === 1 ? matchingDirections[0] : '');
   const service = direction ? 'service-' + direction : '';
   setBookingLink(priceBook, {service});
-  if (direction === 'hirurgiya') {
+  const doctors = doctorsByDirection.get(direction) || [];
+  if (direction && !doctors.length) {
     priceDoctor.href = document.querySelector('.call-button').href;
     priceDoctor.classList.add('action-link');
     priceDoctor.replaceChildren(actionIcon('phone'), 'Уточнить, кто принимает');
   } else {
-    const doctor = doctorsByDirection[direction] || 'doctors';
-    priceDoctor.href = withSelection(hrefFor(doctor, true), {service});
+    const target = doctors.length > 1 ? direction + '-doctor' : doctors[0] || 'doctors';
+    priceDoctor.href = withSelection(hrefFor(target, true), {service});
     priceDoctor.classList.remove('action-link');
-    priceDoctor.textContent = direction === 'implantaciya' ? 'Ортопед по имплантации' : 'Выбрать врача';
+    priceDoctor.textContent = direction === 'implantaciya' && doctors.length === 1 ? 'Ортопед по имплантации' : 'Выбрать врача';
   }
 }
 function priceFromAnchor() {
-  const direction = document.getElementById(location.hash.slice(1))?.dataset.direction;
-  if (direction) priceGroup.value = direction;
+  const group = document.getElementById(location.hash.slice(1))?.closest('tbody[data-direction]');
+  priceGroup.value = group?.dataset.direction || '';
   filterPrices();
 }
-priceQuery.addEventListener('input', filterPrices);
-priceGroup.addEventListener('change', filterPrices);
+function savePriceFilters(updateGroup) {
+  const url = new URL(location.href);
+  const term = priceQuery.value.trim();
+  if (term) url.searchParams.set('q', term);
+  else url.searchParams.delete('q');
+  if (updateGroup) url.hash = priceGroup.value ? 'price-' + priceGroup.value : '';
+  history.replaceState(null, '', url);
+  filterPrices();
+}
+priceQuery.addEventListener('input', () => savePriceFilters(false));
+priceGroup.addEventListener('change', () => savePriceFilters(true));
 priceReset.addEventListener('click', () => {
   priceQuery.value = '';
   priceGroup.value = '';
-  if (location.hash.startsWith('#price-')) history.replaceState(null, '', location.pathname + location.search);
-  filterPrices();
+  savePriceFilters(true);
   priceQuery.focus();
 });
 if (openedPage?.id === 'prices') {
+  priceQuery.value = route.get('q') || '';
   priceFromAnchor();
   window.addEventListener('hashchange', priceFromAnchor);
 }
@@ -531,17 +571,20 @@ const pages = Array.from(document.querySelectorAll('[data-search]'), section => 
   return {id: section.id, title, snippets, text, intents, summary};
 });
 
+const searchAlternatives = document.querySelector('#search-alternatives');
 query.addEventListener('input', () => {
   const term = normalize(query.value);
   results.replaceChildren();
 
   if (!term) {
+    searchAlternatives.hidden = true;
     searchStatus.textContent = 'Введите название раздела или ключевое слово.';
     return;
   }
 
   const words = searchTerms(term);
   const matches = words.length ? pages.filter(page => matchesWords(page.text, words)) : [];
+  searchAlternatives.hidden = matches.length > 0;
   const score = page => page.intents.includes(term) ? 2 : Number(matchesWords(page.title, words));
   matches.sort((a, b) => score(b) - score(a));
   searchStatus.textContent = matches.length ? `Найдено разделов: ${matches.length}` : 'По этому запросу ничего не найдено.';
@@ -577,6 +620,8 @@ results.addEventListener('click', event => {
 });
 
 const entryPhoto = document.querySelector('#entry-photo');
+entryPhoto.append(document.querySelector('.contact-photo img').cloneNode(true), document.querySelector('#entry-landmark').cloneNode(true));
+entryPhoto.lastElementChild.removeAttribute('id');
 for (const trigger of document.querySelectorAll('[data-entry-photo]')) {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', event => {
